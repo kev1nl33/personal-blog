@@ -19,6 +19,7 @@ class SiteGuardsTests(unittest.TestCase):
             'conventional-commits-cheatsheet.html',
             'weekly.html',
             'weekly-2026-w46.html',
+            'weekly-2026-w47.html',
             '404.html',
         ]:
             self.assertIn(expected, pages)

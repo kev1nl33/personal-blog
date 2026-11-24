@@ -96,7 +96,7 @@ class WeeklyTests(unittest.TestCase):
         css = (ROOT / 'styles/main.css').read_text(encoding='utf-8')
         self.assertNotIn('has-weekly-rail', css)
 
-        for name in ['weekly.html', 'weekly-2026-w46.html']:
+        for name in ['weekly.html', *(p.name for p in sorted(ROOT.glob('weekly-*.html')))]:
             page = parse(name)
             self.assertIsNotNone(page.select_one('script[src^="scripts/theme-init.js"]'))
             self.assertIsNotNone(page.select_one('.theme-toggle'))
