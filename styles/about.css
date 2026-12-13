@@ -16,7 +16,7 @@
   color:var(--body);
 }
 .about-intro p + p { margin-top:var(--reading-paragraph) }
-.about-print { display:block; width:min(94%,420px); justify-self:center }
+.about-print { display:block; min-width:0; width:min(94%,420px); justify-self:center }
 .about-print span { display:block; text-align:center; font-size:13px; color:var(--meta); padding-top:16px }
 .about-print:hover span { color:var(--text-accent) }
 .about-print img { transition:translate .35s var(--ease-out) }
