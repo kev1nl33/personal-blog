@@ -1,44 +1,4 @@
-/* 全站搜索入口与弹层。沿用米白纸面、黑色硬边框与橙色重点色。 */
-.search-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--brand-black);
-  background: transparent;
-  color: var(--brand-black);
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: background .18s ease, color .18s ease;
-}
-.search-trigger:hover {
-  background: var(--brand-black);
-  color: var(--brand-white);
-}
-.search-trigger svg {
-  width: 17px;
-  height: 17px;
-  flex: none;
-}
-.search-trigger kbd {
-  border: 1px solid currentColor;
-  padding: 0 5px;
-  font: 11px/1.6 var(--font-mono);
-  opacity: .65;
-}
-.search-trigger:focus-visible {
-  outline: 3px solid var(--brand-blue);
-  outline-offset: 3px;
-}
-.search-trigger-label {
-  letter-spacing: .02em;
-}
-.nav-inner .nav-links {
-  margin-left: auto;
-}
-
+/* 页头按钮在 main.css 中，搜索框按需插入。 */
 .site-search[hidden] {
   display: none;
 }
@@ -63,8 +23,8 @@
   display: flex;
   flex-direction: column;
   background: var(--brand-white);
-  border: 2px solid var(--brand-black);
-  box-shadow: 8px 8px 0 var(--brand-black);
+  border: 1px solid var(--ink);
+  box-shadow: var(--shadow-medium);
 }
 .site-search-bar {
   display: flex;
@@ -200,23 +160,6 @@
   font: 11px/1.6 var(--font-mono);
 }
 @media (max-width: 800px) {
-  .nav-inner {
-    justify-content: flex-start;
-  }
-  .nav-inner .nav-logo {
-    margin-right: auto;
-  }
-  .search-trigger {
-    margin-left: 10px;
-    padding: 0 11px;
-  }
-  .theme-toggle {
-    margin-left: 8px;
-  }
-  .search-trigger-label,
-  .search-trigger kbd {
-    display: none;
-  }
   .site-search {
     padding: 12px 12px 16px;
     align-items: flex-start;
@@ -232,10 +175,5 @@
   }
   .site-search-foot {
     display: none;
-  }
-}
-@media (max-width: 800px) {
-  .nav-inner .nav-links {
-    margin-left: 0;
   }
 }

@@ -181,6 +181,8 @@
     return state.loading;
   }
 
+  window.siteSearch = {loadIndex};
+
   function buildDialog() {
     if (state.dialog) return state.dialog;
 
@@ -420,7 +422,7 @@
     });
 
     document.addEventListener('keydown', event => {
-      if (event.key !== '/' || event.defaultPrevented) return;
+      if (event.key !== '/' || event.defaultPrevented || document.querySelector('dialog[open]')) return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       if (isEditable(event.target)) return;
       if (state.dialog && !state.dialog.root.hidden) return;

@@ -38,7 +38,12 @@
 
 ## 界面一览
 
-奶油白纸面、黑色硬边框、橙色标记与大留白，让文字和记录站在前面。以下截图来自本分支的真实本地运行界面，线上版本可能随发布进度不同。
+[生活实验手记 · 改版方案与维护指南](docs/field-notes.md) 收录首页三张封面、文章排版、摄影游记和全站配色的设计取舍。
+
+[![生活实验手记的日间封面](assets/field-notes/cover-750.webp)](docs/field-notes.md)
+
+<details>
+<summary>改版前的界面存档</summary>
 
 ### 01 / 找到值得继续读的内容
 
@@ -52,8 +57,7 @@
 
 [![咖啡角的真实界面：器具、豆子、探店与最近冲煮记录](assets/readme/coffee.jpg)](https://aikevin.dpdns.org/coffee.html)
 
-<details>
-<summary>再看一眼首页</summary>
+### 03 / 首页
 
 [![计划李首页：探索未来，认真过好每一天](assets/readme/home.jpg)](https://aikevin.dpdns.org/)
 

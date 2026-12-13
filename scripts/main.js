@@ -90,7 +90,6 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.style.overflow = previousOverflow;
       if (restoreFocus) toggle.focus();
     }
-    menu.hidden = mobile.matches && !open;
   }
   if (toggle && menu) {
     document.documentElement.classList.add('nav-ready');
@@ -113,19 +112,24 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const back = document.querySelector('.back-to-top');
   const progress = document.getElementById('reading-progress');
+  const readingEnd = document.querySelector('.article-content');
   let ticking = false;
   function updateScroll() {
     nav?.classList.toggle('is-scrolled', scrollY > 12);
     if (back) back.hidden = scrollY < 500;
     if (progress) {
-      const total = document.documentElement.scrollHeight - innerHeight;
-      progress.style.width = `${total > 0 ? Math.min(100, scrollY / total * 100) : 0}%`;
+      // 阅读进度以正文结尾为准，不把系列导航、相关阅读和页脚算进去。
+      const bottom = readingEnd ? readingEnd.getBoundingClientRect().bottom + scrollY : document.documentElement.scrollHeight;
+      const total = bottom - innerHeight;
+      progress.style.width = `${total > 0 ? Math.max(0, Math.min(100, scrollY / total * 100)) : 100}%`;
     }
     ticking = false;
   }
   window.addEventListener('scroll', () => {
     if (!ticking) { ticking = true; requestAnimationFrame(updateScroll); }
   }, {passive:true});
+  window.addEventListener('resize', updateScroll);
+  if (readingEnd && window.ResizeObserver) new ResizeObserver(updateScroll).observe(readingEnd);
   updateScroll();
   back?.addEventListener('click', () => window.scrollTo({top:0, behavior:reduceMotion.matches ? 'instant' : 'smooth'}));
 

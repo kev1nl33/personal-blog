@@ -1,149 +1,120 @@
-/* ================================
-   看世界 · 旅行专题样式（精简现役规则）
-   ================================ */
-:root {
-    --voyage-navy:  #1B2A4A;
-    --voyage-blue:  #2563EB;
-    --voyage-sky:   #60A5FA;
-    --voyage-sand:  #D4A574;
-    --voyage-paper: #FDF6EC;
-    --voyage-stamp: #DC2626;
+/* 四张实拍封面共用一条底片。标题、日期与说明始终放在照片外。 */
+.travel-overview-heading { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:20px }
+.travel-overview-heading h1 span { color:var(--brand-accent) }
+.travel-overview-heading > div > p:last-child { color:var(--ink-muted); line-height:var(--reading-leading); text-wrap:pretty }
+.travel-totals { display:flex; column-gap:clamp(30px,4vw,56px); margin:0 }
+.travel-totals > div { display:flex; flex-direction:column-reverse; gap:6px }
+.travel-totals dd { margin:0; font:500 clamp(34px,4.1vw,60px)/1.1 var(--font-mono); letter-spacing:-.07em }
+.travel-totals dt { color:var(--meta); font:var(--font-label) }
+.travel-trips {
+  --film:#191915;
+  --film-ink:#ffc270;
+  --sprockets:repeating-linear-gradient(90deg, transparent 0 5px, #e9e4d7 5px 14px, transparent 14px 20px);
+  display:grid; counter-reset:frame;
+  grid-template-columns:minmax(0,1fr); gap:30px 0;
+}
+.travel-trip { display:block; counter-increment:frame; min-width:0 }
+.travel-trip-cover {
+  position:relative; padding:26px 14px 34px; background:var(--film);
+  background-image:var(--sprockets),var(--sprockets);
+  background-size:100% 10px;
+  background-position:top 7px center,bottom 7px center;
+  background-repeat:no-repeat;
+}
+.travel-trip-cover::after {
+  content:"▶  " counter(frame,decimal-leading-zero);
+  position:absolute; bottom:18px; left:16px; color:var(--film-ink);
+  font:600 10px/1.6 var(--font-mono); letter-spacing:.12em;
+}
+.travel-trip-cover picture { display:block; overflow:hidden; aspect-ratio:4 / 3; background:#292924 }
+.travel-trip-cover img, .voyage-route-list img {
+  display:block; width:100%; height:100%; object-fit:cover;
+  transition:transform .45s var(--ease-out);
+}
+.travel-trip[data-country="United Kingdom"] img { object-position:34% center }
+.travel-trip-body { padding:18px 6px 0 }
+.travel-trip-meta, .travel-trip h2 { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.travel-trip-meta { font:var(--font-label); font-size:11px; letter-spacing:.06em; color:var(--meta) }
+.travel-trip h2 { margin:9px 0 7px; font:900 clamp(26px,2.4vw,32px)/1.35 var(--font-display) }
+.travel-trip h2 span { font:26px/1 Arial,sans-serif; transition:translate .2s }
+.travel-trip p { color:var(--ink-muted); font-size:15px; line-height:var(--reading-leading); text-wrap:pretty }
+:is(.travel-trip,.voyage-route-list a):is(:hover,:focus-visible) img { transform:scale(1.04) }
+.travel-trip:is(:hover,:focus-visible) h2, .voyage-route-list a:hover strong { color:var(--text-accent) }
+.travel-trip:is(:hover,:focus-visible) h2 span { translate:3px -3px }
+.travel-shortcuts { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 16px; border-top:1px solid var(--divider-soft); margin-top:32px; padding-top:12px }
+@media (min-width:541px) {
+  .travel-trips { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .travel-trip-cover { padding-inline:9px }
+  .travel-trip-cover picture { aspect-ratio:1 }
+  .travel-trip-body { padding:20px 11px 0 }
+}
+@media (min-width:961px) {
+  .travel-trips { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .travel-trip-cover picture { aspect-ratio:4/5 }
 }
 
-/* Destination-first editorial cover and accessible route. */
-.voyage-cover{min-height:610px;position:relative;isolation:isolate;background:#17243b;color:#f4f4f0;overflow:hidden}
-.voyage-cover-image,.voyage-cover-shade{position:absolute;inset:0;width:100%;height:100%}
-.voyage-cover-image{object-fit:cover;z-index:-2}
-.voyage-cover-shade{z-index:-1;background:linear-gradient(90deg,#0d1c30ed 0%,#0d1c30a8 47%,#0d1c3020 100%),linear-gradient(0deg,#0d1c3055,transparent 45%)}
-.voyage-cover-content{min-height:610px;display:flex;flex-direction:column;align-items:flex-start;padding-top:70px;padding-bottom:32px}
-.voyage-cover-kicker,.voyage-kicker{font:700 12px var(--font-mono);letter-spacing:.13em;color:#d8ad7e}
-.voyage-cover h1{font-size:clamp(64px,8vw,112px);line-height:1.1;letter-spacing:-.075em;margin:42px 0 20px;max-width:850px}
-.voyage-cover h1 em{font-style:normal;color:#f5e8d3}
-.voyage-cover-content>p:not(.voyage-cover-kicker){font:19px/1.85 var(--font-serif);max-width:570px;color:#e5e7e9}
-.voyage-cover-content>a{border-bottom:2px solid #d8ad7e;padding:12px 0;margin-top:22px;min-height:48px;font-weight:700;display:inline-flex;gap:36px;align-items:center}
-.voyage-cover-content>a:hover{color:#ffd2a1}
-.voyage-cover-content small{font:11px var(--font-mono);margin-top:auto;color:#e8e8e8;background:#0d1c30a0;padding:3px 7px}
-.voyage-route-section{padding-top:92px;padding-bottom:72px}
-.voyage-section-intro{display:grid;grid-template-columns:1.25fr 1fr;gap:10px 70px;align-items:end;margin-bottom:44px}
-.voyage-section-intro .voyage-kicker{grid-column:1/-1;color:var(--brand-accent)}
-.voyage-section-intro h2{font-size:clamp(34px,4vw,56px);line-height:1.25;letter-spacing:-.06em;max-width:620px}
-.voyage-section-intro>p:last-child{font:17px/1.85 var(--font-serif);color:var(--ink-muted);max-width:460px}
-.voyage-route-list{counter-reset:route;display:grid;grid-template-columns:repeat(3,1fr);padding:0;margin:0;list-style:none;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-.voyage-route-list li+li{border-left:1px solid var(--ink)}
-.voyage-route-list a{display:flex;flex-direction:column;gap:7px;padding:24px;min-height:310px;position:relative;transition:background .25s ease}
-.voyage-route-list a:hover,.voyage-route-list a:focus-visible{background:var(--hover-wash)}
-.route-index{font:700 12px var(--font-mono);letter-spacing:.12em;color:var(--brand-accent)}
-.voyage-route-list strong{font-size:32px;letter-spacing:-.04em}
-.voyage-route-list a>span:nth-child(3){font:15px var(--font-serif);color:var(--ink-muted)}
-.voyage-route-list img{display:block;width:100%;height:135px;object-fit:cover;margin-top:auto;filter:saturate(.74)}
-.voyage-route-list picture{display:block;margin-top:auto}
-.voyage-route-list picture img{margin-top:0}
-.voyage-route-list a:hover img{filter:saturate(1)}
-.voyage-full-link{display:inline-flex;gap:70px;align-items:center;border-bottom:2px solid var(--ink);padding:12px 0;margin-top:26px;font-weight:700}
-@media(max-width:800px){.voyage-cover,.voyage-cover-content{min-height:540px}.voyage-cover-content{padding-top:55px}.voyage-cover h1{font-size:clamp(52px,9vw,76px)}.voyage-section-intro{grid-template-columns:1fr;gap:18px}.voyage-section-intro .voyage-kicker{grid-column:auto}.voyage-route-section{padding-top:62px}.voyage-route-list{grid-template-columns:1fr}.voyage-route-list li+li{border-left:0;border-top:1px solid var(--ink)}.voyage-route-list a{min-height:0;display:grid;grid-template-columns:1fr 110px;grid-template-rows:auto auto auto;gap:3px 15px}.voyage-route-list img{grid-column:2;grid-row:1/4;height:95px;margin:0}.voyage-route-list picture{grid-column:2;grid-row:1/4;margin:0}.voyage-route-list strong{font-size:27px}}
-@media(max-width:540px){.voyage-cover,.voyage-cover-content{min-height:560px}.voyage-cover-shade{background:linear-gradient(90deg,#0d1c30e8,#0d1c3055),linear-gradient(0deg,#0d1c30a8,transparent)}.voyage-cover h1{font-size:52px}.voyage-cover-content>p:not(.voyage-cover-kicker){font-size:16px}.voyage-route-section{padding-top:48px;padding-bottom:42px}.voyage-section-intro h2{font-size:32px}}
-
-/* 旅行总览：卡片与统计在 HTML 中直接维护。 */
-.travel-overview{background:var(--paper);border-bottom:2px solid var(--ink);background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:40px 40px}
-.travel-overview-inner{max-width:1200px;margin:auto;padding:40px 32px 24px}
-.travel-overview-heading{margin-bottom:26px}
-.travel-overview-kicker{font:700 11px var(--font-mono);letter-spacing:.14em}
-.travel-overview-heading h1{font-size:clamp(42px,5vw,64px);font-weight:900;letter-spacing:-.04em;line-height:1.1;margin:12px 0}
-.travel-overview-heading h1 span{color:var(--brand-accent)}
-.travel-overview-heading>p:last-child{font-size:15px;line-height:1.7}
-.travel-trips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.travel-trip.bento-card{display:block;padding:0;background:var(--paper);border:2px solid var(--ink);color:var(--ink);transition:transform .3s ease-out,box-shadow .3s ease-out}
-.travel-trip:hover,.travel-trip:focus-visible{transform:translateY(-4px);box-shadow:8px 8px 0 var(--ink)}
-.travel-trip:focus-visible{outline:3px solid var(--brand-blue);outline-offset:4px}
-.travel-trip-cover{position:relative;border-bottom:2px solid var(--ink)}
-.travel-trip-cover picture{display:block}
-.travel-trip-cover img{display:block;width:100%;height:218px;object-fit:cover}
-.travel-trip-kind{position:absolute;left:12px;bottom:12px;background:var(--paper);border:1px solid var(--ink);padding:4px 8px;font-size:11px;font-weight:700}
-.travel-trip-body{padding:20px 24px}
-.travel-trip-meta{display:flex;justify-content:space-between;gap:12px;font:700 11px var(--font-mono);letter-spacing:.08em}
-.travel-trip h2{font-size:28px;font-weight:900;line-height:1.3;margin:10px 0}
-.travel-trip h2 span{float:right;color:var(--brand-accent)}
-.travel-trip-body p{font-size:14px;line-height:1.8;margin-bottom:14px}
-.travel-trip-action{display:flex;justify-content:space-between;font-size:13px;font-weight:700;border-top:1px solid var(--ink);padding-top:10px}
-.travel-totals{display:flex;gap:36px;margin:24px 0 0;border-top:1px solid var(--ink);padding-top:16px}
-.travel-totals>div{display:flex;align-items:baseline;gap:14px}
-.travel-totals dt{font:700 11px var(--font-mono);letter-spacing:.06em}
-.travel-totals dd{font:900 28px var(--font-mono);margin:0}
-@media(max-width:767px){
-.travel-overview-inner{padding:26px 20px 20px}
-.travel-overview-heading{margin-bottom:20px}
-.travel-trips{grid-template-columns:1fr;gap:18px}
-.travel-trip{display:grid!important;grid-template-columns:120px minmax(0,1fr)}
-.travel-trip-cover{border-bottom:0;border-right:2px solid var(--ink)}
-.travel-trip-cover img{height:100%;min-height:204px}
-.travel-trip-kind{left:6px;right:6px;bottom:8px;font-size:10px;padding:4px;line-height:1.6}
-.travel-trip-body{padding:14px}
-.travel-trip-meta{flex-wrap:wrap;gap:5px;font-size:10px}
-.travel-trip h2{font-size:23px;margin:8px 0}
-.travel-trip-body p{font-size:12px;line-height:1.7;margin-bottom:10px}
-.travel-trip-action{font-size:12px;padding-top:8px}
-.travel-totals{gap:24px;margin-top:20px;padding-top:14px;flex-wrap:wrap}
-.travel-totals>div{gap:8px}
-.travel-totals dt{font-size:10px}
-.travel-totals dd{font-size:24px}
-.travel-trip:hover,.travel-trip:focus-visible{box-shadow:4px 4px 0 var(--ink)}
+/* 地图和地点索引中的链接一一对应。 */
+.travel-map-section, .voyage-route-section, .travel-memoir-section { margin-block:var(--section-space) }
+.travel-map-inner, .voyage-section-intro { display:grid; gap:var(--reading-block) }
+.travel-map-heading h2, .voyage-section-intro h2, .travel-memoir-cta h3 {
+  font:900 clamp(28px,3.1vw,44px)/1.35 var(--font-display); letter-spacing:-.035em;
 }
-@media(prefers-reduced-motion:reduce){.travel-trip.bento-card{transition:none}}
+.travel-map-heading h2 { margin-block:16px }
+.travel-map-heading p:last-child, .voyage-section-intro p:last-child, .travel-memoir-cta p {
+  color:var(--ink-muted); line-height:var(--reading-leading); max-width:var(--reading-measure); text-wrap:pretty;
+}
+.travel-map-frame {
+  border:1px solid var(--ink); min-width:0; background-color:var(--surface); overflow-x:auto;
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:32px 32px; scrollbar-width:thin;
+}
+.travel-map-svg { display:block; width:100%; min-width:800px; height:auto }
+.travel-map-land { fill:var(--surface-muted); stroke:var(--divider-soft); stroke-width:1 }
+.travel-map-leader { stroke:var(--ink); stroke-width:1; opacity:.45 }
+.travel-map-dot { fill:var(--text-accent) }
+.travel-map-dot-halo { fill:transparent }
+.travel-map-hit { fill:transparent; stroke:transparent; stroke-width:2 }
+.travel-map-name { font:700 20px var(--font-sans); fill:var(--ink); text-anchor:middle }
+.travel-map-sub { font:600 13px var(--font-mono); letter-spacing:.06em; fill:var(--ink-muted); text-anchor:middle }
+.travel-map-city { outline:none }
+.travel-map-city:is(:hover,:focus) .travel-map-name { fill:var(--text-accent) }
+.travel-map-city:is(:hover,:focus) .travel-map-dot-halo { fill:#ff4d003d }
+.travel-map-city:focus .travel-map-hit { stroke:var(--ink); fill:#ff4d0014 }
+.travel-map-hint { margin-top:-20px; font-size:13px; color:var(--meta) }
+.travel-map-index { list-style:none; padding:0 }
+.travel-map-index li { display:flex; flex-wrap:wrap; align-items:center; column-gap:18px; padding:14px 0; border-top:1px solid var(--divider-soft) }
+.travel-map-index-group { font:var(--font-label); letter-spacing:.08em; color:var(--meta); width:100% }
+.travel-map-index a { display:inline-flex; align-items:center; min-height:42px; font-size:15px; font-weight:600; border-bottom:2px solid transparent }
+.travel-map-index a:hover { border-color:var(--brand-accent) }
+@media (min-width:1100px) {
+  .travel-map-svg { min-width:0 }
+  .travel-map-inner { grid-template-columns:minmax(260px,1fr) minmax(0,2.4fr); align-content:start; column-gap:4vw }
+  .travel-map-frame { grid-column:2; grid-row:1 / 3; align-self:center }
+  .travel-map-index li:last-child { padding-bottom:0 }
+}
+@media (min-width:880px) { .travel-map-hint { display:none } }
 
-/* 游记详情头图 */
-.voyage-detail-cover{position:relative;min-height:530px;background:#17243b;color:#f4f4f0;isolation:isolate;overflow:hidden}
-.voyage-detail-cover>picture{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.voyage-detail-cover>picture img{display:block;width:100%;height:100%;object-fit:cover}
-.voyage-detail-cover>img,.voyage-detail-cover-shade{position:absolute;inset:0;width:100%;height:100%}
-.voyage-detail-cover>img{object-fit:cover;z-index:-2}
-.voyage-detail-cover-shade{z-index:-1;background:linear-gradient(90deg,#102039e8,#10203995 55%,#10203933)}
-.voyage-detail-cover-copy{min-height:530px;display:flex;flex-direction:column;align-items:flex-start;padding-top:28px;padding-bottom:24px}
-.voyage-detail-cover-copy>a:first-child{font-size:13px;min-height:44px;display:inline-flex;align-items:center}
-.voyage-detail-cover-copy .voyage-kicker{margin-top:45px;color:#eed7b5}
-.voyage-detail-cover h1{font-size:clamp(48px,6vw,84px);line-height:1.15;letter-spacing:-.06em;margin:16px 0}
-.voyage-detail-cover-copy>p:not(.voyage-kicker){max-width:610px;font:17px/1.8 var(--font-serif)}
-.voyage-detail-start{margin-top:20px;padding:10px 0;border-bottom:2px solid #d8ad7e;font-weight:700}
-.voyage-detail-cover small{margin-top:auto;font:11px var(--font-mono);color:#eee}
-@media(max-width:540px){.voyage-detail-cover,.voyage-detail-cover-copy{min-height:520px}.voyage-detail-cover h1{font-size:48px}.voyage-detail-cover-copy .voyage-kicker{margin-top:32px}}
-
-/* 旅行地图：极简世界轮廓，坐标点直达游记小节。
-   底图 path 与 assets/travel-world-map.svg（Natural Earth，公有领域）同步。 */
-.travel-map-section{background:var(--brand-white);border-bottom:2px solid var(--ink);background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:40px 40px;padding-block:64px 72px}
-.travel-map-inner{max-width:1200px;margin:auto;padding-inline:32px}
-.travel-map-heading{margin-bottom:28px}
-.travel-map-heading h2{font-size:clamp(34px,4vw,56px);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin:12px 0 10px}
-.travel-map-heading>p:last-child{font:15px/1.85 var(--font-serif);color:var(--ink-muted);max-width:560px}
-.travel-map-frame{border:2px solid var(--ink);background:var(--surface);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.travel-map-svg{display:block;width:100%;min-width:800px;height:auto}
-.travel-map-land{fill:var(--surface-muted);stroke:var(--divider-soft);stroke-width:.6}
-.travel-map-leader{stroke:var(--ink);stroke-width:1;opacity:.32}
-.travel-map-dot{fill:var(--ink);transition:fill .3s}
-.travel-map-dot-halo{fill:transparent;transition:fill .3s}
-.travel-map-hit{fill:transparent;stroke:transparent;stroke-width:2}
-.travel-map-name{font:700 20px var(--font-sans);fill:var(--ink);text-anchor:middle;transition:fill .3s}
-.travel-map-sub{font:600 13px var(--font-mono);letter-spacing:.06em;fill:var(--meta);text-anchor:middle}
-.travel-map-city{outline:none}
-.travel-map-city:hover .travel-map-dot,.travel-map-city:focus .travel-map-dot{fill:var(--brand-accent)}
-.travel-map-city:hover .travel-map-name,.travel-map-city:focus .travel-map-name{fill:var(--brand-accent)}
-.travel-map-city:hover .travel-map-dot-halo,.travel-map-city:focus .travel-map-dot-halo{fill:rgba(255,77,0,.16)}
-.travel-map-city:focus .travel-map-hit{stroke:var(--ink);fill:rgba(255,77,0,.08)}
-.travel-map-hint{display:none;font:600 11px var(--font-mono);letter-spacing:.08em;color:var(--meta);margin-top:10px}
-.travel-map-index{list-style:none;padding:0;margin:30px 0 0;border-top:1px solid var(--ink)}
-.travel-map-index li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding-block:2px}
-.travel-map-index li+li{border-top:1px solid var(--row-line)}
-.travel-map-index-group{font:700 11px var(--font-mono);letter-spacing:.12em;color:var(--meta);min-width:170px}
-.travel-map-index a{display:inline-flex;align-items:center;min-height:44px;padding-block:4px;font-weight:600;border-bottom:2px solid transparent;transition:border-color .2s}
-.travel-map-index a:hover{border-color:var(--brand-accent)}
-@media(max-width:800px){.travel-map-section{padding-block:48px 56px}.travel-map-inner{padding-inline:20px}.travel-map-heading h2{font-size:32px}.travel-map-hint{display:block}.travel-map-index-group{min-width:0;width:100%;padding-block:8px 0}.travel-map-index li{padding-block:4px}}
-
-/* 底部回忆录入口卡片（适配亮暗双主题，脱离失效工具类） */
-.travel-memoir-section{padding-block:48px 64px}
-.travel-memoir-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 32px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);transition:transform .2s ease,box-shadow .2s ease}
-.travel-memoir-cta:hover,.travel-memoir-cta:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
-.travel-memoir-kicker{display:inline-flex;align-items:center;gap:8px;font:700 12px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brand-blue)}
-.travel-memoir-kicker span{color:var(--brand-accent)}
-.travel-memoir-cta h3{font-size:26px;font-weight:900;margin:8px 0 4px}
-.travel-memoir-cta p{font-family:var(--font-serif);font-size:15px;color:var(--ink-muted)}
-.travel-memoir-arrow{flex:none;width:28px;height:28px;color:var(--ink);transition:transform .2s ease}
-.travel-memoir-cta:hover .travel-memoir-arrow{transform:translateX(4px);color:var(--brand-accent)}
-@media(max-width:540px){.travel-memoir-section{padding-block:36px 48px}.travel-memoir-cta{padding:20px}.travel-memoir-cta h3{font-size:22px}}
+/* 六站路线与回忆录。 */
+.voyage-section-intro { border-top:1px solid var(--ink); padding-top:var(--reading-section); gap:12px; margin-bottom:var(--reading-block) }
+.voyage-route-list { padding:0; list-style:none; display:grid; gap:var(--reading-block) 24px }
+.voyage-route-list a { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:6px 12px }
+.voyage-route-list .route-index { grid-column:1 / -1; font:var(--font-label); color:var(--meta); letter-spacing:.08em }
+.voyage-route-list strong { font-size:clamp(16px,1.6vw,20px); line-height:1.5 }
+.voyage-route-list strong + span { color:var(--ink-muted); font-size:14px }
+.voyage-route-list picture { display:block; grid-column:1/-1; grid-row:1; overflow:hidden; aspect-ratio:3/2; background:var(--surface-muted); margin-bottom:8px }
+.voyage-full-link { margin-top:var(--reading-block) }
+.travel-memoir-cta {
+  display:flex; align-items:center; justify-content:space-between; gap:18px; padding:clamp(22px,4vw,52px);
+  background:var(--topic-band); border:1px solid var(--ink); transition:var(--transition);
+}
+.travel-memoir-cta:hover { transform:translate(-3px,-3px); box-shadow:var(--shadow-medium) }
+.travel-memoir-kicker { font:var(--font-label); text-transform:uppercase; letter-spacing:.05em }
+.travel-memoir-kicker span { color:var(--brand-accent) }
+.travel-memoir-cta h3 { margin:10px 0 }
+.travel-memoir-arrow { width:clamp(30px,6vw,78px); flex-shrink:0 }
+@media (min-width:541px) { .voyage-route-list { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media (min-width:801px) {
+  .voyage-route-list { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .voyage-section-intro { grid-template-columns:1fr 1fr; align-items:baseline }
+  .voyage-section-intro .coordinate { grid-column:1/-1 }
+}

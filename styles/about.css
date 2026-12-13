@@ -1,0 +1,74 @@
+/* 作者页是人物小传。用一辆可以点开的自行车带出日常。 */
+.about-page em { font-weight:400; letter-spacing:-.04em }
+.about-page .page-header > p:not(.coordinate) { color:var(--ink-muted) }
+.about-page .section-heading h2, .contact-strip h2 { margin-top:12px }
+.about-intro {
+  padding-top:10px;
+  display:grid; align-items:center; gap:34px;
+}
+.about-intro h2, .contact-strip h2 {
+  font:900 clamp(25px,2.4vw,34px)/1.5 var(--font-display);
+  letter-spacing:-.04em; margin-bottom:22px; text-wrap:balance;
+}
+.about-intro p {
+  max-width:var(--reading-measure);
+  font:17px/var(--reading-leading) var(--font-serif);
+  color:var(--body);
+}
+.about-intro p + p { margin-top:var(--reading-paragraph) }
+.about-print { display:block; width:min(94%,420px); justify-self:center }
+.about-print span { display:block; text-align:center; font-size:13px; color:var(--meta); padding-top:16px }
+.about-print:hover span { color:var(--text-accent) }
+.about-print img { transition:translate .35s var(--ease-out) }
+.about-print:hover img { translate:8px 0 }
+.milestones { display:grid; padding-top:0 }
+.life-timeline { padding:0; list-style:none; border-top:1px solid var(--ink) }
+.life-timeline li { display:grid; gap:12px; border-bottom:1px solid var(--divider-soft); padding-block:26px }
+.life-timeline time { font:600 16px/1.6 var(--font-mono); color:var(--text-accent) }
+.life-timeline h3, .topic-link h3 { font-size:20px; line-height:1.6; margin-bottom:8px }
+.life-timeline p, .topic-link p, .contact-prompts {
+  color:var(--ink-muted); max-width:var(--reading-measure); line-height:var(--reading-leading); font-size:16px;
+}
+.life-timeline .text-link { margin-top:6px }
+.topics-section { background:var(--topic-band) }
+.topic-grid { display:grid; gap:26px }
+.topic-link { display:block; border-top:1px solid var(--ink); padding-top:18px; position:relative }
+.topic-link p { font-size:15px }
+.topic-link span { position:absolute; top:13px; right:0; font-size:20px }
+.topic-link:hover { color:var(--text-accent); border-color:var(--brand-accent) }
+.contact-prompts { padding-left:1.15em; margin-bottom:20px }
+.contact-prompts li { margin-bottom:.5em }
+.contact-prompts li::marker { color:var(--text-accent) }
+.contact-strip .btn { margin-top:28px }
+.contact-strip .copy-email-btn { margin:8px 0 }
+@media (min-width:541px) {
+  .life-timeline li { grid-template-columns:120px 1fr }
+  .topic-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .contact-strip .copy-email-btn { margin:0 0 0 18px }
+}
+@media (min-width:901px) {
+  .about-intro { grid-template-columns:4fr 6fr; gap:clamp(48px,7vw,104px); padding-bottom:100px }
+  .about-intro p { font-size:18px }
+  .milestones { grid-template-columns:1fr 2fr; gap:40px }
+  .milestones .section-heading { align-self:start; padding-top:12px }
+  .topic-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+}
+
+/* 近况的时间戳和三条来信式段落直接取自 now.html。 */
+.now-layout { display:grid; align-items:start; padding-block:var(--section-space); gap:32px }
+.now-layout .page-header, .now-content { padding-block:0 }
+.now-layout .page-header { position:relative }
+.now-layout .ink-print { position:absolute; bottom:0; right:0; width:min(30%,150px) }
+.now-content p {
+  padding-block:26px; max-width:var(--reading-measure);
+  border-top:1px solid var(--hairline);
+  font:18px/var(--reading-leading) var(--font-serif); overflow-wrap:anywhere;
+}
+.now-content strong { font:700 17px var(--font-sans); color:var(--text-accent) }
+.now-content p:first-child { border-color:var(--ink) }
+@media (min-width:860px) {
+  .now-layout { grid-template-columns:1fr 1.65fr; gap:8%; padding-block:clamp(60px,9vw,136px) }
+  .now-layout h1 { font-size:clamp(42px,4.6vw,64px) }
+  .now-layout .ink-print { position:static; margin-top:36px; width:min(62%,255px) }
+  .now-content .text-link { margin-top:14px }
+}

@@ -39,7 +39,7 @@ HOME_LIQUID_LOADER = (
     "const boot=()=>{const l=document.createElement('link');l.rel='stylesheet';"
     "l.href='/experiments/liquid-glass-logo/dist/liquid-logo-nav.css?v=liquid-nav-6';document.head.appendChild(l);"
     "import('/experiments/liquid-glass-logo/dist/liquid-logo-nav.js?v=liquid-nav-6').catch(()=>{});};"
-    "if('requestIdleCallback' in window)requestIdleCallback(boot,{timeout:1500});else setTimeout(boot,400);"
+    "document.querySelector('.nav-logo').addEventListener('pointerenter',boot,{once:true});"
     '}</script>'
 )
 
@@ -255,7 +255,7 @@ def sync_page(path, root, versions):
     if 'scripts/search.js' not in source:
         source = source.replace('</body>', f'<script src="{prefix}scripts/search.js?v={versions["scripts/search.js"]}" defer></script>\n</body>', 1)
 
-    # 5. On index.html only, attach lazy desktop-only liquid glass logo loader
+    # 5. On index.html only, only request the desktop effect when the pointer reaches the logo
     if is_home:
         source = source.replace('</body>', f'{HOME_LIQUID_LOADER}\n</body>', 1)
 

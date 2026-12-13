@@ -8,12 +8,25 @@
 }
 .coffee-page { --coffee-gap: 24px; }
 .coffee-page .site-nav { position: relative; }
+html:has(.coffee-page) { scroll-padding-top:0; }
 .coffee-page :is(section, article, aside)[id] { scroll-margin-top: 76px; }
 .coffee-page .coffee-kicker { color: var(--coffee-medium); font: 700 11px/1.8 var(--font-mono); letter-spacing: .08em; }
 .coffee-cover { background: var(--coffee-paper); border-bottom: 1px solid var(--brand-black); }
-.coffee-cover-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 64px; padding-block: 44px; align-items: center; }
-.coffee-cover-copy { align-self: start; }
-.coffee-cover h1 { font-size: 64px; font-weight: 900; letter-spacing: -.04em; line-height: 1.15; margin: 28px 0 22px; color: var(--coffee-dark); }
+.coffee-cover-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 64px; padding-block: 60px; align-items: center; }
+.coffee-cover-copy { align-self: center; position:relative; }
+.coffee-cover-copy .ink-print { position:absolute; right:0; width:min(36%, 214px); bottom:0; }
+.coffee-cover h1, .coffee-section-heading h2, .latest-brew h2, section.hero-pattern h1 { font-family:var(--font-display); }
+.coffee-page .latest-brew { box-shadow:5px 5px 0 var(--coffee-medium); }
+.coffee-page .ticket-heading { border-bottom-style:dashed; }
+.coffee-page .coffee-kicker { display:flex; gap:12px; align-items:center; }
+.coffee-cover-copy .coffee-kicker::before { content:""; width:22px; height:2px; background:var(--coffee-green); }
+@media (min-width:681px) and (max-width:920px) {
+    .coffee-cover-copy .ink-print { position:static; width:132px; margin-top:18px; }
+}
+@media (max-width:680px) {
+    .coffee-cover-copy .ink-print { width:min(31%, 164px); bottom:68px; }
+}
+.coffee-cover h1 { font-size: clamp(48px, 5vw, 64px); font-weight: 900; letter-spacing: -.04em; line-height: 1.15; margin: 28px 0 22px; color: var(--coffee-dark); }
 .coffee-cover h1 span { color: var(--coffee-green); }
 .coffee-intro { font: 17px/1.85 var(--font-serif); }
 .coffee-cover-actions { display: flex; align-items: center; gap: 24px; grid-column: 1; }
@@ -96,7 +109,7 @@
 @media (max-width: 1023px) { .equipment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 800px) {
     .coffee-cover-grid { gap: 20px 24px; padding-block: 32px; }
-    .coffee-cover h1 { font-size: 52px; }
+    .coffee-cover h1 { font-size: 50px; }
     .latest-brew { padding: 20px; }
     .latest-brew h2 { font-size: 24px; }
     .coffee-cover-actions { gap: 12px; flex-wrap: wrap; }
@@ -106,9 +119,9 @@
     .brew-body::before { left: -25px; }
     .gear-feature { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 540px) {
+@media (max-width: 680px) {
     .coffee-cover-grid { grid-template-columns: 1fr; gap: 24px; padding-block: 28px; }
-    .coffee-cover h1 { font-size: 44px; margin: 22px 0 18px; }
+    .coffee-cover h1 { font-size: clamp(39px, 12vw, 54px); margin: 22px 0 18px; }
     .coffee-intro { font-size: 16px; }
     .latest-brew { grid-column: 1; grid-row: auto; }
     .coffee-cover-actions { gap: 20px; }
