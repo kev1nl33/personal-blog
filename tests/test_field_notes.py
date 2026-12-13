@@ -60,7 +60,12 @@ class FieldNotesTest(unittest.TestCase):
             self.assertTrue(all(image.has_attr(attr) for attr in ('width', 'height', 'alt')))
         font_path = ROOT / 'assets/fonts/field-serif-sc.woff2'
         digest = hashlib.sha256(font_path.read_bytes()).hexdigest()[:8]
-        self.assertIn(f'{font_path.name}?v={digest}', (ROOT / 'styles/main.css').read_text())
+        href = f'{font_path.relative_to(ROOT).as_posix()}?v={digest}'
+        self.assertIn(f'../{href}', (ROOT / 'styles/main.css').read_text())
+        preload = self.home.select_one('link[rel=preload][as=font][href*="field-serif-sc.woff2"]')
+        self.assertIsNotNone(preload)
+        self.assertEqual(preload['href'], href)
+        self.assertTrue(preload.has_attr('crossorigin'))
         self.assertTrue((font_path.parent / 'noto-serif-sc-LICENSE.txt').is_file())
 
     def test_journal_routes_and_full_resolution_fallbacks(self):

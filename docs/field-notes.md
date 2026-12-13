@@ -40,7 +40,7 @@
 1. 在 [首页](../index.html) 编辑各封面的引言和入口。每个按钮的 `aria-controls`、图版 `id`、文案的 `data-cover-for` 互相对应。书摘及链接要与原文章一致。精选手工维护，最近四篇通过现有同步脚本生成。
 2. 站点直接维护 HTML。文章、札记、系列、游记和地图继续沿用原有网址。专题、回忆录互动和咖啡详情保留独立结构。共享页面的 CSS、JS 版本由 `scripts/sync_chrome.py` 更新，咖啡页及 `name-explain.html` 仍独立维护资源版本。
 3. 插画位于 [assets/field-notes](../assets/field-notes/)，封面有 750px、1440px 两种宽度。旅行页继续使用现有 WebP 与原始 JPG 回退，实拍照片和验收截图不放进插画目录。
-4. [标题字库](../assets/fonts/field-serif-sc.woff2) 使用 [Noto Serif SC 的 SIL 开放字体许可证](https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/OFL.txt)，仓库附带[许可文本](../assets/fonts/noto-serif-sc-LICENSE.txt)。遇到新字会回退到系统宋体。需要统一新标题时，从 [Google Fonts 的 Noto Serif SC 目录](https://github.com/google/fonts/tree/main/ofl/notoserifsc) 取得可变字体，用安装了 Beautiful Soup、FontTools 和 Brotli 的本地环境运行下列可选命令。脚本会同时刷新 CSS 的字体版本。
+4. [标题字库](../assets/fonts/field-serif-sc.woff2) 使用 [Noto Serif SC 的 SIL 开放字体许可证](https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/OFL.txt)，仓库附带[许可文本](../assets/fonts/noto-serif-sc-LICENSE.txt)。遇到新字会回退到系统宋体。需要统一新标题时，从 [Google Fonts 的 Noto Serif SC 目录](https://github.com/google/fonts/tree/main/ofl/notoserifsc) 取得可变字体，用安装了 Beautiful Soup、FontTools 和 Brotli 的本地环境运行下列可选命令。脚本会同步更新首页预加载链接和 CSS 中的字体版本。
 
 ```bash
 python3 scripts/subset_field_serif.py '/path/to/NotoSerifSC[wght].ttf'

@@ -2,7 +2,7 @@ name: Site Quality Checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'codex/public']
   pull_request:
 
 jobs:
