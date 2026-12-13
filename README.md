@@ -69,6 +69,8 @@
 
 ## 内容如何维护
 
+Cloudflare Pages 从 `codex/public` 自动发布到[正式站](https://aikevin.dpdns.org/)。新内容以这个分支为起点，合并请求也选择它作为目标。GitHub 默认分支 `main` 保留旧版，切换方法见[发布与回滚](docs/RELEASE.md)。
+
 直接编辑对应的 HTML 页面，以及 styles/ 和 scripts/ 中的样式与交互代码。仓库里没有 Notion 或其他内容发布管线。本地预览并校验后，更新搜索索引和站点地图，再按 [上线流程](docs/RELEASE.md) 发布。
 
 <a id="boundaries"></a>
@@ -88,7 +90,7 @@
 **只想看页面？** 在仓库根目录执行以下命令，然后打开 [localhost:8000](http://localhost:8000)。仓库已包含可直接浏览的 HTML 页面。
 
 ```bash
-git clone https://github.com/kev1nl33/personal-blog.git
+git clone --branch codex/public https://github.com/kev1nl33/personal-blog.git
 cd personal-blog
 python3 -m http.server 8000
 ```
