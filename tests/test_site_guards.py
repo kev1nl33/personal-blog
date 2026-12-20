@@ -18,8 +18,7 @@ class SiteGuardsTests(unittest.TestCase):
             'energy-like-tokens.html',
             'conventional-commits-cheatsheet.html',
             'weekly.html',
-            'weekly-2026-w46.html',
-            'weekly-2026-w47.html',
+            *(p.name for p in ROOT.glob('weekly-*.html')),
             '404.html',
         ]:
             self.assertIn(expected, pages)

@@ -66,7 +66,10 @@ class RelatedReadingTests(unittest.TestCase):
 
     def test_checked_in_chinese_articles_are_current(self):
         updates = related_updates(ROOT)
-        self.assertEqual(len(updates), 46)
+        # 常规中文文章外，每一期札记也必须纳入相关阅读，无需随周数手动改数量。
+        weeklies = set(ROOT.glob('weekly-*.html'))
+        self.assertTrue(weeklies.issubset(updates))
+        self.assertEqual(len(updates), 40 + len(weeklies))
         for path, source in updates.items():
             self.assertEqual(source, path.read_text(), path.name)
             soup = BeautifulSoup(source, 'html.parser')
