@@ -4,461 +4,516 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>咖啡角 - 计划李</title>
-<meta name="description" content="记录器具、豆子、探店与日常冲煮。">
-<meta name="keywords" content="咖啡, 家庭咖啡, 冲煮记录, 手冲, 摩卡壶, 咖啡器具">
+<meta name="description" content="在 Kevin 的家庭吧台点一杯咖啡。看 P80 磨豆，听 KD-310GB 萃取，带走一张印着文章摘句的咖啡券。也可以翻翻我的北京咖啡地图。">
 <meta name="author" content="计划李">
 <meta property="og:type" content="website">
 <meta property="og:title" content="咖啡角 - 计划李">
-<meta property="og:description" content="记录器具、豆子、探店与日常冲煮。">
+<meta property="og:description" content="在 Kevin 的家庭吧台点一杯咖啡。看 P80 磨豆，听 KD-310GB 萃取，带走一张印着文章摘句的咖啡券。也可以翻翻我的北京咖啡地图。">
 <meta property="og:url" content="https://aikevin.dpdns.org/coffee.html">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="canonical" href="https://aikevin.dpdns.org/coffee.html">
 <link rel="stylesheet" href="styles/main.css?v=2f1b0140">
-<link rel="stylesheet" href="styles/coffee.css?v=f35cbe33">
-<link rel="stylesheet" href="styles/motion.css?v=f50f35e8">
+<link rel="stylesheet" href="styles/coffee.css?v=85bd3b1d">
 <meta property="og:image" content="https://aikevin.dpdns.org/images/coffee/equipment-kd310gb.jpg">
 <link rel="stylesheet" href="styles/search.css?v=366483a8">
+<link rel="stylesheet" href="styles/coffee-bar.css?v=7d7944ae">
 </head>
 <body class="coffee-page">
 <a class="skip-link" href="#main">跳到内容</a>
-<nav class="site-nav" aria-label="主导航">
-<div class="container nav-inner">
-<a class="nav-logo nav-logo--liquid" href="index.html" aria-label="AIKev1n 首页"><span class="nav-logo-mark"><img class="nav-logo-static nav-logo-static--light" src="/experiments/liquid-glass-logo/logo.svg" alt="" width="52" height="52"></span>AIKev1n<span aria-hidden="true"></span></a>
-<button class="nav-toggle" aria-controls="site-menu" aria-expanded="false" aria-label="打开菜单" hidden>菜单 <span aria-hidden="true">＋</span></button>
-<ul class="nav-links" id="site-menu">
-<li><a href="blog.html" class="nav-link">文章</a></li>
-<li><a href="weekly.html" class="nav-link">札记</a></li>
-<li><a href="visual-design.html" class="nav-link">认知武器</a></li>
-<li><a href="coffee.html" class="nav-link" aria-current="page">咖啡角</a></li>
-<li><a href="travel.html" class="nav-link">看世界</a></li>
-<li><a href="about.html" class="nav-link">关于</a></li>
-</ul>
-<button class="search-trigger" type="button" data-search-open aria-label="搜索全站" aria-haspopup="dialog">
-<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
-<circle cx="8.5" cy="8.5" r="5.5"></circle>
-<path d="m13 13 4 4"></path>
-</svg>
-<span class="search-trigger-label">搜索</span>
-<kbd aria-hidden="true">/</kbd>
-</button>
-</div>
-</nav>
+<header class="bar-header">
+  <a class="bar-brand" href="index.html" aria-label="AIKev1n 首页">AIKev1n</a>
+  <h1>咖啡角</h1>
+  <ol class="bar-steps" aria-label="制作进度" hidden>
+    <li aria-current="step">01 <span>研磨</span></li>
+    <li>02 <span>萃取</span></li>
+    <li>03 <span>咖啡券</span></li>
+  </ol>
+  <button class="bar-icon" id="sound" type="button" aria-label="音效" aria-pressed="true" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/>
+      <path class="volume-on" d="M16 8.5q3 3.5 0 7M19 5q5.8 7 0 14"/>
+      <path class="volume-off" d="m16 9 6 6m0-6-6 6"/>
+    </svg>
+  </button>
+  <nav aria-label="主导航">
+    <details class="bar-menu">
+      <summary class="bar-icon" aria-label="菜单"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+      <div class="menu-sheet">
+        <a href="#archive">吧台手记 <span aria-hidden="true">↓</span></a>
+        <ul id="site-menu">
+        <li><a href="blog.html">文章</a></li>
+        <li><a href="weekly.html">札记</a></li>
+        <li><a href="visual-design.html">认知武器</a></li>
+        <li><a href="coffee.html" aria-current="page">咖啡角</a></li>
+        <li><a href="travel.html">看世界</a></li>
+        <li><a href="about.html">关于</a></li>
+        </ul>
+        <button class="search-trigger" type="button" data-search-open aria-label="搜索全站" aria-haspopup="dialog">
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="8.5" cy="8.5" r="5.5"></circle>
+        <path d="m13 13 4 4"></path>
+        </svg>
+        <span class="search-trigger-label">搜索</span>
+        <kbd aria-hidden="true">/</kbd>
+        </button>
+      </div>
+    </details>
+  </nav>
+</header>
 <main id="main" tabindex="-1">
-<section class="coffee-cover" aria-labelledby="coffee-title">
-<div class="container coffee-cover-grid">
-<div class="coffee-cover-copy">
-<p class="coffee-kicker">MY COFFEE CORNER / 家庭吧台手账</p>
-<img class="ink-print" src="assets/field-notes/moka.webp" width="480" height="320" alt="摩卡壶和橙色咖啡杯的插画">
-<h1 id="coffee-title">把日子，<br>
-<span>慢慢冲好。</span>
-</h1>
-<p class="coffee-intro">一台绿色咖啡机、一只摩卡壶，<br>和每次换豆子的笔记。</p>
-</div>
-<!-- 实拍预留：作者提供真实吧台照片后再加入，不使用产品图冒充家庭场景。 -->
-<article class="latest-brew" aria-labelledby="latest-title">
-<div class="ticket-heading">
-<span>最近一杯</span>
-<time datetime="2025-12-28">2025.12.28 · 周日</time>
-</div>
-<p class="coffee-kicker">V60 × 耶加雪菲 果丁丁</p>
-<h2 id="latest-title">放慢注水，<br>茉莉花香出来了。</h2>
-<dl class="brew-ticket">
-<div>
-<dt>粉量</dt>
-<dd>15g</dd>
-</div>
-<div>
-<dt>粉水比</dt>
-<dd>1:16</dd>
-</div>
-<div>
-<dt>水温</dt>
-<dd>92°C</dd>
-</div>
-<div>
-<dt>时间</dt>
-<dd>2:30</dd>
-</div>
-</dl>
-<p class="latest-excerpt">第二次调整了注水节奏，放慢闷蒸后的第一段注水。果酸变得柔和，尾韵有明显的茉莉花香。</p>
-<a class="coffee-link" href="#note-v60">读完整记录 <span aria-hidden="true">↓</span>
-</a>
-</article>
-<div class="coffee-cover-actions">
-<a class="coffee-button" href="#notes">读冲煮日志 ↓</a>
-<a class="coffee-link" href="#equipment">看吧台器具 ↓</a>
-</div>
-</div>
-</section>
-<div class="container coffee-collection">
-<nav class="coffee-index" aria-label="咖啡角目录">
-<a href="#notes">日志 <span>03</span>
-</a>
-<a href="#equipment">器具 <span>05</span>
-</a>
-<a href="#beans">豆子 <span>02</span>
-</a>
-<a href="#cafes">探店 <span>01</span>
-</a>
-</nav>
-<section class="coffee-section" id="notes" aria-labelledby="notes-title">
-<header class="coffee-section-heading">
-<p class="coffee-kicker">BREW LOG / 01</p>
-<h2 id="notes-title">冲煮日志</h2>
-<p>参数留下来，下次接着试。</p>
-</header>
-<article class="brew-entry" id="note-v60">
-<div class="brew-date">
-<time datetime="2025-12-28">2025.12.28</time>
-<span>周日</span>
-</div>
-<div class="brew-body">
-<p class="entry-type">冲煮记录</p>
-<h3>V60 冲煮新到的耶加雪菲</h3>
-<div class="related-chips">
-<a href="#equipment-v60">器具：V60 ↗</a>
-<a href="#bean-yirgacheffe">豆子：耶加雪菲 果丁丁 ↗</a>
-</div>
-<dl class="brew-ticket">
-<div>
-<dt>粉量</dt>
-<dd>15g</dd>
-</div>
-<div>
-<dt>粉水比</dt>
-<dd>1:16</dd>
-</div>
-<div>
-<dt>水温</dt>
-<dd>92°C</dd>
-</div>
-<div>
-<dt>时间</dt>
-<dd>2:30</dd>
-</div>
-</dl>
-<div class="brew-prose">
-<p>今天尝试用 V60 冲那支新到的耶加雪菲。用了 15g 粉，1:16 的粉水比，水温 92°C。</p>
-<p>第一次冲有点过萃，苦涩明显。第二次调整了注水节奏，放慢了闷蒸后的第一段注水，效果好很多。</p>
-<p>果酸变得柔和，尾韵有明显的茉莉花香。</p>
-<p class="next-brew">下次试试：再降低 1°C 水温，看看酸度是否能更明亮。</p>
-</div>
-</div>
-</article>
-<article class="brew-entry" id="note-hualei">
-<div class="brew-date">
-<time datetime="2025-12-28">2025.12.28</time>
-<span>周日</span>
-</div>
-<div class="brew-body">
-<p class="entry-type">短评</p>
-<h3>使用花魁 SOE 的记录</h3>
-<div class="related-chips">
-<a href="#bean-hualei">豆子：花魁 SOE ↗</a>
-</div>
-<div class="brew-prose">
-<p>已经喝完三包了，很不错。</p>
-</div>
-</div>
-</article>
-<article class="brew-entry" id="note-temperature">
-<div class="brew-date">
-<time datetime="2025-12-27">2025.12.27</time>
-<span>周六</span>
-</div>
-<div class="brew-body">
-<p class="entry-type">实验</p>
-<h3>不同水温对酸度的影响实验</h3>
-<div class="related-chips">
-<a href="#equipment-v60">器具：V60 ↗</a>
-<a href="#bean-experiment">豆子：埃塞日晒（品名未记录）↗</a>
-</div>
-<div class="brew-prose">
-<p>用同一款豆子（埃塞日晒），分别用 88°C、91°C、94°C 冲煮三杯。</p>
-</div>
-<table class="experiment-table">
-<caption class="sr-only">三种水温的冲煮结果</caption>
-<thead>
-<tr>
-<th scope="col">水温</th>
-<th scope="col">结果</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th scope="row">88°C</th>
-<td>酸度最突出，略带青涩感</td>
-</tr>
-<tr class="experiment-best">
-<th scope="row">91°C</th>
-<td>酸甜平衡，风味最清晰<br>
-<strong>本次最佳</strong>
-</td>
-</tr>
-<tr>
-<th scope="row">94°C</th>
-<td>甜度上升，但尾韵略苦</td>
-</tr>
-</tbody>
-</table>
-<div class="brew-prose">
-<p>结论：这支浅烘豆用 91°C 最合适。</p>
-</div>
-</div>
-</article>
-</section>
-<section class="coffee-section" id="equipment" aria-labelledby="equipment-title">
-<header class="coffee-section-heading">
-<p class="coffee-kicker">BAR TOOLS / 02</p>
-<h2 id="equipment-title">吧台器具</h2>
-<p>从萃取到称重，记录这几件器具。</p>
-</header>
-<div class="equipment-grid">
-<article class="gear-card gear-feature" id="equipment-kd310gb">
-<!-- 实拍预留：作者的咖啡机实拍可替换下方产品资料图。 -->
-<figure class="gear-image">
-<picture>
-<source type="image/webp" srcset="images/coffee/equipment-kd310gb.webp">
-<img src="images/coffee/equipment-kd310gb.jpg" width="800" height="600" loading="lazy" alt="KD-310GB Green 产品资料图">
-</picture>
-<figcaption class="coffee-product-source">产品资料图 · <a href="https://www.dankoff.com.my/cdn/shop/files/WPM_310-GB.png?v=1750404978&amp;width=1000" target="_blank" rel="noopener noreferrer">来源 ↗</a>
-</figcaption>
-</figure>
-<div class="gear-copy">
-<p class="coffee-kicker">主力机 · WPM WELHOME</p>
-<h3>KD-310GB Green</h3>
-<p>三加热块提供稳定温控，即开即用。</p>
-<p class="recommendation" aria-label="推荐度 5/5">推荐度 5/5</p>
-<details>
-<summary>核心参数</summary>
-<dl class="gear-specs">
-<div>
-<dt>手柄</dt>
-<dd>58mm</dd>
-</div>
-<div>
-<dt>加热块</dt>
-<dd>3 PID</dd>
-</div>
-<div>
-<dt>水箱</dt>
-<dd>2.5L</dd>
-</div>
-</dl>
-</details>
-<a class="coffee-link" href="coffee-equipment-kd310gb.html">读完整体验 →</a>
-</div>
-</article>
-<article class="gear-card " id="equipment-brikka">
-<figure class="gear-image">
-<picture>
-<source type="image/webp" srcset="images/coffee/equipment-brikka.webp">
-<img src="images/coffee/equipment-brikka.jpg" width="800" height="600" loading="lazy" alt="Brikka New Edition 产品资料图">
-</picture>
-<figcaption class="coffee-product-source">产品资料图 · <a href="https://cdn-prod.coffeedesk.io/media/cf/22/dc/1730717764/bialetti-new-brikka-2023-2tz.jpg" target="_blank" rel="noopener noreferrer">来源 ↗</a>
-</figcaption>
-</figure>
-<div class="gear-copy">
-<p class="coffee-kicker">摩卡壶 · BIALETTI</p>
-<h3>Brikka New Edition</h3>
-<p>2020 新版硅胶加压阀，用来冲煮带有 Crema 的咖啡。</p>
-<p class="recommendation" aria-label="推荐度 4/5">推荐度 4/5</p>
-<details>
-<summary>核心参数</summary>
-<dl class="gear-specs">
-<div>
-<dt>容量</dt>
-<dd>2 杯</dd>
-</div>
-<div>
-<dt>阀门</dt>
-<dd>2020 新版</dd>
-</div>
-<div>
-<dt>产地</dt>
-<dd>意大利制造</dd>
-</div>
-</dl>
-</details>
-<a class="coffee-link" href="coffee-equipment-brikka.html">读完整体验 →</a>
-</div>
-</article>
-<article class="gear-card " id="equipment-scale">
-<figure class="gear-image">
-<picture>
-<source type="image/webp" srcset="images/coffee/equipment-scale.webp">
-<img src="images/coffee/equipment-scale.jpg" width="800" height="600" loading="lazy" alt="Black Mirror Mini 产品资料图">
-</picture>
-<figcaption class="coffee-product-source">产品资料图 · <a href="https://thebrewtherapy.com/cdn/shop/files/black_ce026c1f-2069-4b8d-a35d-3c90ee08e5fb.png?v=1744600606&amp;width=1946" target="_blank" rel="noopener noreferrer">来源 ↗</a>
-</figcaption>
-</figure>
-<div class="gear-copy">
-<p class="coffee-kicker">秤 · TIMEMORE</p>
-<h3>Black Mirror Mini</h3>
-<p>掌心大小，兼顾手冲和意式的称重。</p>
-<p class="recommendation" aria-label="推荐度 4/5">推荐度 4/5</p>
-<details>
-<summary>核心参数</summary>
-<dl class="gear-specs">
-<div>
-<dt>精度</dt>
-<dd>0.1g</dd>
-</div>
-<div>
-<dt>充电</dt>
-<dd>USB-C</dd>
-</div>
-<div>
-<dt>显示</dt>
-<dd>LED</dd>
-</div>
-</dl>
-</details>
-<a class="coffee-link" href="coffee-equipment-scale.html">读完整体验 →</a>
-</div>
-</article>
-<article class="gear-card " id="equipment-heater">
-<figure class="gear-image">
-<picture>
-<source type="image/webp" srcset="images/coffee/equipment-heater.webp">
-<img src="images/coffee/equipment-heater.jpg" width="800" height="600" loading="lazy" alt="同类电陶炉产品参考图，非作者设备实拍">
-</picture>
-<figcaption class="coffee-product-source">同类产品参考图（非同款确认） · <a href="https://www.bincoo.com/products/bincoo-electric-ceramic-stove-for-moka-pot-special-coffee-heating-stove-mini-household-heating-base-for-tea-brewing" target="_blank" rel="noopener noreferrer">来源 ↗</a>
-</figcaption>
-</figure>
-<div class="gear-copy">
-<p class="coffee-kicker">热源 · GENERIC</p>
-<h3>Ceramic Stove</h3>
-<p>旋钮控温的迷你电陶炉，用来给摩卡壶加热，不挑壶具材质。</p>
-<p class="recommendation" aria-label="推荐度 4/5">推荐度 4/5</p>
-<details>
-<summary>核心参数</summary>
-<dl class="gear-specs">
-<div>
-<dt>功率</dt>
-<dd>500W</dd>
-</div>
-<div>
-<dt>加热方式</dt>
-<dd>红外</dd>
-</div>
-<div>
-<dt>运行</dt>
-<dd>静音</dd>
-</div>
-</dl>
-</details>
-<a class="coffee-link" href="coffee-equipment-heater.html">读完整体验 →</a>
-</div>
-</article>
-<article class="gear-card gear-text-card" id="equipment-v60">
-<div class="gear-copy">
-<p class="coffee-kicker">手冲 · V60</p>
-<h3>V60</h3>
-<p>用来冲新到的耶加雪菲，也用于不同水温的对照实验。</p>
-<a class="coffee-link" href="#note-v60">读冲煮记录 ↑</a>
-<a class="coffee-link" href="#note-temperature">读水温实验 ↑</a>
-</div>
-</article>
-</div>
-</section>
-<section class="coffee-section" id="beans" aria-labelledby="beans-title">
-<header class="coffee-section-heading">
-<p class="coffee-kicker">BEAN FILES / 03</p>
-<h2 id="beans-title">豆子档案</h2>
-<p>记住这一包，也留住合适的参数。</p>
-</header>
-<div class="bean-grid">
-<article class="bean-file" id="bean-yirgacheffe">
-<div class="bean-band">
-<span>埃塞俄比亚 · 浅烘</span>
-<span aria-label="烘焙度 2/5，浅烘">
-<span aria-hidden="true">■■□□□</span> 浅烘 2/5</span>
-</div>
-<div class="bean-copy">
-<h3>耶加雪菲 果丁丁</h3>
-<p>柑橘 / 茉莉花 / 蜂蜜 / 红茶</p>
-<dl class="brew-ticket">
-<div>
-<dt>粉量</dt>
-<dd>15g</dd>
-</div>
-<div>
-<dt>粉水比</dt>
-<dd>1:16</dd>
-</div>
-<div>
-<dt>水温</dt>
-<dd>92°C</dd>
-</div>
-<div>
-<dt>时间</dt>
-<dd>2:30</dd>
-</div>
-</dl>
-<p>入口柑橘酸明亮清爽，中段有茉莉花香气，尾韵带有蜂蜜般的甜感和红茶的柔和涩感。整体平衡，是典型的耶加雪菲风味。</p>
-<p class="bean-source">购于 本地精品咖啡店 · 推荐度 5/5</p>
-<a class="coffee-link" href="#note-v60">相关日志 1 条 ↑</a>
-</div>
-</article>
-<article class="bean-file" id="bean-hualei">
-<div class="bean-band">
-<span>埃塞俄比亚 · 中烘</span>
-<span aria-label="烘焙度 3/5，中烘">
-<span aria-hidden="true">■■■□□</span> 中烘 3/5</span>
-</div>
-<div class="bean-copy">
-<h3>花魁 SOE</h3>
-<dl class="brew-ticket">
-<div>
-<dt>粉量</dt>
-<dd>18g</dd>
-</div>
-<div>
-<dt>粉水比</dt>
-<dd>1:15</dd>
-</div>
-<div>
-<dt>水温</dt>
-<dd>92°C</dd>
-</div>
-</dl>
-<p>来自 Sournice 的花魁 SOE，复购率很高，价格也很合适。</p>
-<p class="bean-source">购于 Sournice</p>
-<a class="coffee-link" href="#note-hualei">相关日志 1 条 ↑</a>
-</div>
-</article>
-</div>
-<aside class="bean-context" id="bean-experiment" aria-labelledby="experiment-bean-title">
-<h3 id="experiment-bean-title">实验用豆：埃塞日晒</h3>
-<p>水温实验记录为浅烘，具体品名未记录，暂不归入上面的豆子档案。</p>
-<a class="coffee-link" href="#note-temperature">返回水温实验 ↑</a>
-</aside>
-</section>
-<section class="coffee-section" id="cafes" aria-labelledby="cafes-title">
-<header class="coffee-section-heading">
-<p class="coffee-kicker">CAFE NOTES / 04</p>
-<h2 id="cafes-title">探店地图</h2>
-<p>走进店里，记下一杯与一个地方。</p>
-</header>
-<p class="cafe-city">深圳</p>
-<article class="cafe-note">
-<div class="cafe-location">
-<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
-<circle cx="12" cy="10" r="3"/>
-</svg>
-<span>南山 · 科技园</span>
-<strong>必去 · 推荐度 5/5</strong>
-</div>
-<h3>山海咖啡 Hillsea Coffee</h3>
-<p>隐藏在科技园的宝藏小店，环境安静适合工作。室内装修简约现代，采光好，有充足的工位和插座。</p>
-<p>必点：耶加雪菲手冲、燕麦拿铁</p>
-<div class="cafe-tags">安静 · 适合工作 · 自烘豆</div>
-<!-- 实拍预留：有作者探店照片后加入 4:3 图片，不以图标冒充实拍。 -->
-</article>
-</section>
-</div>
+  <section id="bar" aria-label="Kevin 的家庭咖啡吧" data-state="choose">
+    <div class="bar-view">
+      <div class="bar-frame" role="img" aria-label="晨光下的银色 OPTION-O LAGOM P80 和绿色惠家 KD-310GB">
+        <img id="grinder" src="assets/coffee-bar/hero.webp" alt="银色 P80 磨豆机，背后是绿色的 KD-310GB 咖啡机" width="1254" height="1254" fetchpriority="high">
+        <canvas id="scene" width="1254" height="1254" aria-hidden="true"></canvas>
+      </div>
+      <button type="button" id="touch-drink" hidden><span></span></button>
+      <button type="button" class="hero-study" aria-haspopup="dialog" aria-controls="tools" data-model="p80" hidden>
+        <svg aria-hidden="true" viewBox="0 0 28 28"><path d="m14 2 10 5.5v12L14 25 4 19.5v-12Z M4 7.5 14 13l10-5.5 M14 13v12"/></svg>
+        细看器物
+      </button>
+    </div>
+    <div class="console">
+      <div class="bar-fallback">
+        <p class="maker">KEVIN’S COFFEE</p>
+        <h2>今天，想喝点什么？</h2>
+        <p>家里的吧台，研磨交给 OPTION-O LAGOM P80，萃取交给惠家 KD-310GB。</p>
+        <noscript><p>开启 JavaScript 可以点一杯咖啡，带走一张印有文章摘句的咖啡券。</p></noscript>
+        <a class="text-key" href="#archive">翻翻吧台手记 ↓</a>
+      </div>
+      <div class="selector" hidden>
+        <p class="maker">OPTION-O <span>/</span> LAGOM</p>
+        <p class="machine-name">P80</p>
+        <h2 id="order-title">今天，想喝点什么？</h2>
+        <div class="key-bank" role="group" aria-labelledby="order-title">
+          <button type="button" value="espresso" aria-pressed="true" data-name="ESPRESSO">
+            <svg aria-hidden="true" viewBox="0 0 54 54"><path d="M9 16h29v7c0 8-5 14-11 14h-7C13 37 9 31 9 23ZM38 20h5c9 0 6 12-5 12h-2M5 41h44q-4 4-14 4H18Q9 45 5 41Zm5-20h27"/></svg>
+            <span>意式浓缩</span>
+          </button>
+          <button type="button" value="americano" aria-pressed="false" data-name="HOT AMERICANO">
+            <svg aria-hidden="true" viewBox="0 0 54 54"><path d="M9 9h30l-3 33q0 3-4 3H16q-4 0-4-3ZM38 16h5c9 0 7 18-5 18h-1M10 15h27"/></svg>
+            <span>热美式</span>
+          </button>
+          <button type="button" value="latte" aria-pressed="false" data-name="ICED LATTE">
+            <svg aria-hidden="true" viewBox="0 0 54 54"><path d="M10 12h34l-6 35H16ZM13 22h28M30 26l7-23h7M17 29l5-4 4 5-5 4Zm10 10 4-4 4 4-4 4Z"/></svg>
+            <span>冰拿铁</span>
+          </button>
+        </div>
+        <div class="start-row">
+          <label class="speed">
+            <span class="knob">
+              <span class="knob-face"></span>
+              <input id="rpm" type="range" aria-label="研磨转速" min="300" max="1700" step="50" value="900">
+            </span>
+            <span class="speed-readout"><span id="speed">900</span> RPM</span>
+          </label>
+          <button type="button" class="power-key" id="brew">开始研磨</button>
+        </div>
+      </div>
+      <div class="service" hidden>
+        <div class="printer">
+          <div class="printer-slot" aria-hidden="true"></div>
+          <div class="paper-feed">
+            <div class="voucher">
+              <canvas width="1440" height="1680" id="ticket" role="img" aria-label="咖啡券"></canvas>
+              <canvas width="570" height="340" id="seal" aria-hidden="true"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="making">
+          <p class="maker" id="brand"></p>
+          <p class="machine-name" id="machine"></p>
+          <div class="now-making">
+            <h2 class="order"></h2>
+            <span class="phase"></span>
+          </div>
+          <div class="gauge" role="progressbar" aria-label="制作进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+          <ol class="recipe" aria-label="这杯的步骤"></ol>
+          <div class="service-actions">
+            <button type="button" class="text-key" id="inspect" aria-haspopup="dialog" aria-controls="tools">细看器物 ↗</button>
+            <button type="button" class="bar-icon" id="pause" aria-label="暂停制作">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+            </button>
+            <button type="button" class="power-key" id="skip">直接出券</button>
+          </div>
+        </div>
+        <div class="served" hidden>
+          <div class="service-actions">
+            <a href="2025_Year_Report.html" target="_blank" rel="noopener" class="text-key" id="read">读原文 ↗</a>
+            <a class="text-key" id="save" href="#ticket" download>保存咖啡券</a>
+            <button type="button" class="power-key" id="again"><span aria-hidden="true">↻</span> 再来一杯</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="bar-sr" id="announcement" role="status" aria-atomic="true"></p>
+  </section>
+  <dialog id="tools" aria-labelledby="tools-title" data-model="p80">
+    <div class="instrument-view">
+      <div class="instrument-stage">
+        <img id="model-poster" alt="LAGOM P80 磨豆机全貌" width="900" height="900" hidden>
+        <canvas id="model-view" tabindex="0" role="img" aria-describedby="orbit-help" aria-label="LAGOM P80 的三维模型"></canvas>
+        <div class="instrument-compass" aria-hidden="true"><span>360°</span><i></i></div>
+        <div class="instrument-zoom" role="group" aria-label="调整视角">
+          <button type="button" data-view="out" aria-label="缩小">−</button>
+          <button type="button" data-view="in" aria-label="放大">+</button>
+          <button type="button" data-view="reset" aria-label="复位视角">↺</button>
+        </div>
+        <p id="orbit-help">拖动旋转 · 滚轮或双指缩放</p>
+        <button type="button" id="steam-lever" aria-controls="model-view" hidden>↓ 下拨手柄</button>
+        <p role="status" id="model-status"></p>
+      </div>
+      <div class="instrument-info">
+        <form method="dialog"><button class="bar-icon" aria-label="关闭并返回吧台" autofocus>×</button></form>
+        <h2 id="tools-title">我的两台机器</h2>
+        <div class="tool-pair" role="group" aria-label="切换器具">
+          <button type="button" value="p80" aria-pressed="true">P80</button>
+          <button type="button" value="kd310gb" aria-pressed="false">KD-310GB</button>
+        </div>
+        <div class="model-reading" aria-live="polite">
+          <p class="maker" id="model-maker"></p>
+          <h3 id="model-name"></h3>
+          <p id="model-note"></p>
+        </div>
+        <div class="detail-views" role="group" aria-label="细看部件"></div>
+        <a class="text-key" id="model-story" href="coffee-equipment-p80.html" target="_blank" rel="noopener">读器具笔记 ↗</a>
+      </div>
+    </div>
+  </dialog>
+
+
+  <!-- 每段的两行合起来是原文摘句。新券只需在对应饮品下加一条。 -->
+  <template id="excerpts">
+    <blockquote data-drink="espresso">
+      <p>按照自己的节奏，<br>做自己认为值得的事。</p>
+      <a href="2025_Year_Report.html">2025：身份的断裂与重建</a>
+    </blockquote>
+    <blockquote data-drink="espresso">
+      <p>生活换过章节，<br>歌声还在。</p>
+      <a href="weekly-2026-w44.html">札记 · W44</a>
+    </blockquote>
+    <blockquote data-drink="espresso">
+      <p>没有真实连接的内容，<br>是没有灵魂的。</p>
+      <a href="seventy-posts-dead-silence.html">我发了 70 篇帖子，评论区安静得像一潭死水</a>
+    </blockquote>
+    <blockquote data-drink="espresso">
+      <p>每一刀凿掉的，<br>都是不属于我的杂质。</p>
+      <a href="borrowed-uniform.html">脱掉那件借来的校服：辞职后，我花了一年多学穿自己的衣服</a>
+    </blockquote>
+    <blockquote data-drink="espresso">
+      <p>接下来，该干点<br>真正有血有肉的事情了。</p>
+      <a href="experience-ticket-3-toutiao-automation-daydream.html">3号体验券：用 AI 搞头条全自动流量，一场看似精密的虚无实验</a>
+    </blockquote>
+    <blockquote data-drink="espresso">
+      <p>我大概一直以为，<br>要先想清楚，才有资格开口。</p>
+      <a href="weekly-2026-w51.html">札记 · W51</a>
+    </blockquote>
+    <blockquote data-drink="espresso">
+      <p>这件事，<br>十分钟后还重要吗？</p>
+      <a href="parking-lot-three-minutes.html">在停车场生了三分钟闷气后，我算了一笔精神带宽的账</a>
+    </blockquote>
+    <blockquote data-drink="espresso">
+      <p>就在这把椅子上，<br>把今天这道坎给跨过去。</p>
+      <a href="escape-mode-and-shiny-objects.html">我脑子里住着的「逃跑模式」：写给经常三分钟热度的自己</a>
+    </blockquote>
+    <blockquote data-drink="espresso">
+      <p>写到下一题的时候才觉得，<br>上一题可能不对。</p>
+      <a href="weekly-2026-w47.html">札记 · W47</a>
+    </blockquote>
+    <blockquote data-drink="espresso">
+      <p>不像我说的话，<br>一个字都不能要。</p>
+      <a href="five-iron-rules-naval.html">建资产还是逃焦虑？我和 Naval 聊完后定下的五条人生铁律</a>
+    </blockquote>
+    <blockquote data-drink="espresso">
+      <p>有些事推进了一步，<br>表现出来的样子是决定先不做。</p>
+      <a href="weekly-2026-w45.html">札记 · W45</a>
+    </blockquote>
+    <blockquote data-drink="espresso">
+      <p>去哪里，停在哪，<br>我自己说了算。</p>
+      <a href="turning-32-mid-tier-reboot.html">正式成为一名「中登」：32岁这一天，我重新盘了盘手里的牌</a>
+    </blockquote>
+    <blockquote data-drink="americano">
+      <p>生活不是只有终点线，<br>每一步都是生活本身。</p>
+      <a href="living-in-the-moment.html">从「目标驱动」到「活在当下」：我的思维转变</a>
+    </blockquote>
+    <blockquote data-drink="americano">
+      <p>在这间不大不小的屋子里，<br>随时欢迎你敲门进来坐坐。</p>
+      <a href="seventy-posts-dead-silence.html">我发了 70 篇帖子，评论区安静得像一潭死水</a>
+    </blockquote>
+    <blockquote data-drink="americano">
+      <p>我们与她隔空对话了近一年。<br>如今她应约而至。</p>
+      <a href="she-arrived.html">她来了</a>
+    </blockquote>
+    <blockquote data-drink="americano">
+      <p>愿你心有所安，<br>神自澄明。</p>
+      <a href="name-explain.html">李小满小朋友起名记录</a>
+    </blockquote>
+    <blockquote data-drink="americano">
+      <p>做的时候就认真做，<br>不做的时候就认真不做。</p>
+      <a href="minimalism-digital-life.html">极简生活：从微信臃肿到生活精简的思考</a>
+    </blockquote>
+    <blockquote data-drink="americano">
+      <p>最后留下来自己写的，<br>是一篇没有结论的文章。</p>
+      <a href="weekly-2026-w51.html">札记 · W51</a>
+    </blockquote>
+    <blockquote data-drink="americano">
+      <p>因为我的用户只有一个，<br>就是我的妻子和孩子。</p>
+      <a href="why-prenatal-app-succeeded.html">为什么我做胎教程序能做完，其他十个商业项目全停了？</a>
+    </blockquote>
+    <blockquote data-drink="americano">
+      <p>慢慢来，每天进步一点点，<br>积累起来就是巨大的改变。</p>
+      <a href="freelance-first-year.html">辞职近一年，我是如何度过这段等待期的</a>
+    </blockquote>
+    <blockquote data-drink="americano">
+      <p>无数次说要去看一场演唱会，<br>又无数次把念头留给下一次。</p>
+      <a href="weekly-2026-w44.html">札记 · W44</a>
+    </blockquote>
+    <blockquote data-drink="americano">
+      <p>至少现在，<br>我的迷茫是在为自己的未来思考。</p>
+      <a href="2025_Year_Report.html">2025：身份的断裂与重建</a>
+    </blockquote>
+    <blockquote data-drink="americano">
+      <p>妻子孕期的每个阶段，<br>我都完整地在场。</p>
+      <a href="she-arrived.html">她来了</a>
+    </blockquote>
+    <blockquote data-drink="americano">
+      <p>是别人眼中的好工作，<br>还是自己真正热爱的事业？</p>
+      <a href="career-transition.html">离开体制内的五年反思</a>
+    </blockquote>
+    <blockquote data-drink="latte">
+      <p>北京四月的风还有点凉，<br>窗外偶尔传来几声猫叫。</p>
+      <a href="experience-ticket-1-two-weeks-of-magic-and-confusion.html">1号体验券：两周的魔法与迷茫</a>
+    </blockquote>
+    <blockquote data-drink="latte">
+      <p>偶尔在街巷听见熟旋律，<br>才停一步轻哼。</p>
+      <a href="weekly-2026-w43.html">札记 · W43</a>
+    </blockquote>
+    <blockquote data-drink="latte">
+      <p>就像骑行：知道目的地，<br>但享受沿途风景。</p>
+      <a href="living-in-the-moment.html">从「目标驱动」到「活在当下」：我的思维转变</a>
+    </blockquote>
+    <blockquote data-drink="latte">
+      <p>灯光暗下去，<br>又骤然亮起。</p>
+      <a href="weekly-2026-w44.html">札记 · W44</a>
+    </blockquote>
+    <blockquote data-drink="latte">
+      <p>坐在北京五月的阳光下，<br>我捧着手机，眼眶一下就泛热了。</p>
+      <a href="seventy-posts-dead-silence.html">我发了 70 篇帖子，评论区安静得像一潭死水</a>
+    </blockquote>
+    <blockquote data-drink="latte">
+      <p>一光一安，<br>一动一静。</p>
+      <a href="name-explain.html">李小满小朋友起名记录</a>
+    </blockquote>
+    <blockquote data-drink="latte">
+      <p>如果当时真看不出来，<br>那一行就空着。</p>
+      <a href="weekly-2026-w50.html">札记 · W50</a>
+    </blockquote>
+    <blockquote data-drink="latte">
+      <p>走出大楼的那一刻，<br>北京的天气还有些冷。</p>
+      <a href="2025_Year_Report.html">2025：身份的断裂与重建</a>
+    </blockquote>
+    <blockquote data-drink="latte">
+      <p>做完又觉得，<br>我还是更喜欢写字。</p>
+      <a href="weekly-2026-w51.html">札记 · W51</a>
+    </blockquote>
+    <blockquote data-drink="latte">
+      <p>连哭声都能被我重新诠释为<br>某种动听的旋律。</p>
+      <a href="she-arrived.html">她来了</a>
+    </blockquote>
+    <blockquote data-drink="latte">
+      <p>但至少，从今天起，<br>扣子是扣在你自己的胸口上。</p>
+      <a href="borrowed-uniform.html">脱掉那件借来的校服：辞职后，我花了一年多学穿自己的衣服</a>
+    </blockquote>
+    <blockquote data-drink="latte">
+      <p>但这回我想先看看，<br>自己能写出什么。</p>
+      <a href="weekly-2026-w47.html">札记 · W47</a>
+    </blockquote>
+  </template>
+  <div class="container coffee-collection" id="archive">
+    <header class="archive-title">
+      <div><p class="maker">KEVIN’S COFFEE</p><h2>吧台手记</h2></div>
+      <a href="#bar" class="text-key">回到吧台 ↑</a>
+    </header>
+    <p class="bar-note">我喜欢吧台最安静的那几秒。OPTION-O LAGOM P80 刚停，惠家 KD-310GB 的第一滴浓缩还没落下。
+      <button type="button" class="text-key" data-model="p80" aria-haspopup="dialog" aria-controls="tools" hidden>细看器物 ↗</button>
+    </p>
+    <details class="bar-notes">
+      <summary><span>01</span><strong>吧台器具</strong><span>一台研磨，一台萃取。</span></summary>
+      <section class="coffee-section equipment-grid" id="equipment" aria-label="吧台器具">
+        <article class="gear-card" id="p80">
+          <figure class="gear-image">
+            <img src="assets/coffee-bar/p80.webp?v=422933a7" width="900" height="900" alt="OPTION-O LAGOM P80 磨豆机与接粉杯" loading="lazy">
+            <button type="button" data-model="p80" aria-haspopup="dialog" aria-controls="tools" aria-label="旋转查看 LAGOM P80 磨豆机" hidden>360°</button>
+          </figure>
+          <div class="gear-copy">
+            <p class="coffee-kicker">OPTION-O ／ 磨豆机</p>
+            <h3>LAGOM P80</h3>
+            <p>80 mm 平刀<br>300–1700 RPM</p>
+            <a class="text-key" href="coffee-equipment-p80.html">读器具笔记 ↗</a>
+          </div>
+        </article>
+        <article class="gear-card" id="kd310gb">
+          <figure class="gear-image">
+            <img src="assets/coffee-bar/kd310gb.webp?v=9d26965a" width="900" height="900" alt="配有木质手柄的惠家 KD-310GB 咖啡机" loading="lazy">
+            <button type="button" data-model="kd310gb" aria-haspopup="dialog" aria-controls="tools" aria-label="旋转查看惠家 KD-310GB 咖啡机" hidden>360°</button>
+          </figure>
+          <div class="gear-copy">
+            <p class="coffee-kicker">惠家 WPM ／ 咖啡机</p>
+            <h3>KD-310GB</h3>
+            <p>58 mm 冲煮头<br>PID 温控</p>
+            <a class="text-key" href="coffee-equipment-kd310gb.html">读器具笔记 ↗</a>
+          </div>
+        </article>
+      </section>
+    </details>
+    <details class="bar-notes">
+      <summary><span>02</span><strong>探店地图</strong><span>北京 · 115 个收藏地点</span></summary>
+      <section class="coffee-section" id="cafes" aria-label="探店地图">
+        <header class="map-intro">
+          <h3>北京咖啡地图</h3>
+          <p>大多去过。剩下的，留给下次路过。</p>
+        </header>
+        <div class="cafe-directory">
+          <div class="cafe-controls" hidden>
+            <label><span class="bar-sr">搜索店名或街巷</span><input type="search" placeholder="搜店名、街巷或分店" aria-controls="places" id="cafe-search"></label>
+            <button type="button" id="find-cafe">随便挑一家</button>
+          </div>
+          <div class="cafe-index">
+            <label hidden><span class="bar-sr">按区域筛选</span><select id="district" aria-controls="places"><option value="">全北京</option></select></label>
+            <p id="cafe-count" role="status">115 个地点</p>
+          </div>
+          <div id="cafe-map" hidden>
+            <canvas id="streets" tabindex="0" role="img" aria-label="北京咖啡馆位置示意，按方向键移动，加减键缩放。也可从店名选取地点。"></canvas>
+            <div class="map-zoom" role="group" aria-label="地图视野">
+              <button type="button" id="map-area">看全图</button>
+              <button type="button" id="map-plus" aria-label="放大地图">+</button>
+              <button type="button" id="map-minus" aria-label="缩小地图">−</button>
+            </div>
+            <div id="map-preview" role="tooltip" hidden></div>
+            <a id="place-link" target="_blank" rel="noopener noreferrer" hidden></a>
+            <a class="map-data" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">街区示意 · © OpenStreetMap contributors</a>
+          </div>
+          <!-- 在店名所在行的 data-note 中填写个人备注。留空时只显示店名和地址。 -->
+          <ol id="places" tabindex="0" aria-label="我的咖啡地图">
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E8%A5%BF%E5%9F%8E%E5%8C%BA%E5%A4%A7%E7%9F%B3%E7%A2%91%E8%83%A1%E5%90%8C27%E5%8F%B7(%E4%BB%80%E5%88%B9%E6%B5%B7%E5%9C%B0%E9%93%81%E7%AB%99A2%E8%A5%BF%E5%8C%97%E5%8F%A3%E6%AD%A5%E8%A1%8C350%E7%B1%B3)&amp;coordinate=39.940325%2C116.393775&amp;name=010%E5%8C%97%E4%BA%AC%E8%87%AA%E7%84%B6&amp;place-id=H2710I3F98D4BD1642C&amp;_provider=57879"><span>010北京自然</span><small>西城区 · 大石碑胡同27号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E5%8D%97%E9%94%A3%E9%BC%93%E5%B7%B757%E5%8F%B7(%E8%BF%91%E4%B8%AD%E5%A4%AE%E6%88%8F%E5%89%A7%E5%AD%A6%E9%99%A2)&amp;coordinate=39.93835%2C116.403099&amp;name=16%E6%AF%AB%E7%B1%B3Cafe%26Bar&amp;place-id=H2710I3F80D1D670DA7&amp;_provider=57879"><span>16毫米Cafe&amp;Bar</span><small>东城区 · 南锣鼓巷57号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E9%9A%86%E7%A6%8F%E5%AF%BA%E8%A1%9795%E5%8F%B7%E9%9A%86%E7%A6%8F%E5%A4%A7%E5%8E%A6E%E5%BA%A71%E5%B1%827%E5%8F%B7&amp;coordinate=39.926328%2C116.414238&amp;name=ABSOLUT%20BAR&amp;place-id=H2710I3F9268D761B22&amp;_provider=57879"><span>HALF COFFEE ABSOLUT BAR(隆福寺店)</span><small>东城区 · 隆福寺街95号隆福大厦E座1层7号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E9%A1%BA%E4%B9%89%E5%8C%BA%E6%82%A6%E5%9B%ADYOLO&amp;coordinate=40.106237%2C116.543532&amp;name=AHAVA%C2%B7Fang%20Baking%20Studio&amp;place-id=H2710I3F932635883E8&amp;_provider=57879"><span>AHAVA·Fang Baking Studio</span><small>顺义区 · 悦园YOLO</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E9%83%8E%E5%9B%ADStationA13-3-2&amp;coordinate=39.96801%2C116.514004&amp;name=An%20cafe&amp;place-id=H2710I3F97BB178356E&amp;_provider=57879"><span>An cafe</span><small>朝阳区 · 郎园StationA13-3-2</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E8%A5%BF%E5%9F%8E%E5%8C%BA%E5%A4%A9%E6%99%AF%E8%83%A1%E5%90%8C6%E5%8F%B713%E5%AE%A4&amp;coordinate=39.884784%2C116.373934&amp;name=BE%20YOLO%E5%BF%85%E6%9C%89%E4%B9%90&amp;place-id=H2710I3F93EEEE73257&amp;_provider=57879"><span>BE YOLO(菜市口店)</span><small>西城区 · 天景胡同6号13室</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E9%85%92%E4%BB%99%E6%A1%A5%E8%A1%97%E9%81%93798%E8%89%BA%E6%9C%AF%E5%8C%BA751D-PARK%E6%97%B6%E5%B0%9A%E5%9B%9E%E5%BB%8AA18%E5%8F%B7%E5%8D%97%E4%BE%A7&amp;coordinate=39.983404%2C116.498985&amp;name=BERRY%20BEANS(751%E5%BA%97)&amp;place-id=H2710I3F97B74AEFD62&amp;_provider=57879"><span>BERRY BEANS(751店)</span><small>朝阳区 · 酒仙桥街道798艺术区751D-PA…</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E5%BB%BA%E5%9B%BD%E9%97%A8%E5%A4%96%E5%A4%A7%E8%A1%9717%E5%8F%B7%E5%8F%8B%E8%B0%8A%E5%95%86%E5%BA%97%E4%B8%9C%E9%97%A8&amp;coordinate=39.909781%2C116.443757&amp;name=BERRY%20BEANS(%E5%8F%8B%E8%B0%8A%E5%BA%97)&amp;place-id=H2710I3F98F662A8C9E&amp;_provider=57879"><span>BERRY BEANS建华路友谊店</span><small>朝阳区 · 建国门外大街17号友谊商店东门</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E8%A5%BF%E4%B8%AD%E8%A1%97%E5%B0%8F%E6%96%B0(%E9%AB%98%E9%83%A8)%E4%B8%9C%E5%8C%9766m%E4%B8%9C%E5%92%8C%E6%88%BF%E7%AE%A1%E6%89%80%E9%97%A8%E5%8F%A3&amp;coordinate=39.940385%2C116.440962&amp;name=Bagel%20b%C3%BCgel%20%E8%B4%9D%E6%9E%9C%E9%A4%90%E5%8E%85&amp;place-id=H2710I3F97AB383B728&amp;_provider=57879"><span>Bagel bügel 贝果餐厅</span><small>东城区 · 西中街小新</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E9%A1%BA%E4%B9%89%E5%8C%BA%E7%A9%BA%E6%B8%AF%E8%A1%97%E9%81%93%E9%BE%99%E6%B9%BE%E4%B8%83%E8%A1%971-A&amp;coordinate=40.081409%2C116.510867&amp;name=Basepoint(%E9%BE%99%E6%B9%BE%E5%88%AB%E5%A2%85%E5%BA%97)&amp;place-id=H2710I3F964BE509D66&amp;_provider=57879"><span>Basepoint(龙湾别墅店)</span><small>顺义区 · 空港街道龙湾七街1-A</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E6%97%A7%E9%BC%93%E6%A5%BC%E5%A4%A7%E8%A1%97152-1%E5%8F%B7(%E9%BC%93%E6%A5%BC%E5%A4%A7%E8%A1%97%E5%9C%B0%E9%93%81%E7%AB%99G%E4%B8%9C%E5%8D%97%E5%8F%A3%E6%AD%A5%E8%A1%8C430%E7%B1%B3)&amp;coordinate=39.942821%2C116.394338&amp;name=C.A.B%20Coffee%20and%20Beer&amp;place-id=H2710I3F9967C8D9006&amp;_provider=57879"><span>C.A.B Coffee and Beer</span><small>东城区 · 旧鼓楼大街152-1号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E8%A5%BF%E5%9F%8E%E5%8C%BA%E5%A4%A7%E6%A0%85%E6%A0%8F%E8%A1%97%E9%81%93%E9%9F%A9%E5%AE%B6%E8%83%A1%E5%90%8C78%E5%8F%B7(%E8%99%8E%E5%9D%8A%E6%A1%A5%E5%9C%B0%E9%93%81%E7%AB%99B%E4%B8%9C%E5%8C%97%E5%8F%A3%E6%AD%A5%E8%A1%8C290%E7%B1%B3)&amp;coordinate=39.891505%2C116.385505&amp;name=CHOOCHOO%20COFFEE&amp;place-id=H2710I3F96FFE6ED55F&amp;_provider=57879"><span>CHOOCHOO COFFEE</span><small>西城区 · 大栅栏街道韩家胡同78号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E9%92%B1%E7%B2%AE%E8%83%A1%E5%90%8C17%E5%8F%B7%E9%94%A6%E5%92%8C%E9%9A%86%E7%A6%8F%E5%AF%BA%E8%B6%8A%E9%83%BD%E8%8D%9F&amp;coordinate=39.928503%2C116.414216&amp;name=Cafe%20Botanica%C2%B7%E6%A4%8D%E7%89%A9%E5%AD%A6%E5%AE%B6&amp;place-id=H2710I3F98CD2AA1AFD&amp;_provider=57879"><span>Cafe Botanica</span><small>东城区 · 钱粮胡同17号锦和隆福寺越都荟</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E6%9C%9D%E9%98%B3%E5%85%AC%E5%9B%AD%E5%8D%97%E8%B7%AF8%E5%8F%B7%E6%A3%95%E6%A6%88%E6%B3%89%E5%8C%97%E4%BA%AC%E4%B8%AD%E5%BF%83B1%E5%B1%82Cafelark%E5%92%96%E5%95%A1%E5%BA%97&amp;coordinate=39.9327%2C116.480428&amp;name=Cafe%20Clark(%E6%A3%95%E6%A6%88%E6%B3%89%E5%BA%97)&amp;place-id=H2710I3F96370F1CF9F&amp;_provider=57879"><span>Cafe Clark(棕榈泉店)</span><small>朝阳区 · 朝阳公园</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E7%8E%8B%E5%9B%9B%E8%90%A5%E4%B9%A1%E5%B9%BF%E5%8C%96%E5%A4%A7%E8%A1%97%E5%AE%98%E5%BA%84%E5%85%AC%E5%9B%AD%E5%8C%97%E8%A7%922%E5%8F%B7%E5%B9%B3%E6%88%BF&amp;coordinate=39.882373%2C116.504306&amp;name=%E5%A4%A7%E5%8D%AB%E7%8C%A9%E7%90%83&amp;place-id=H2710I3F98D4DABD136&amp;_provider=57879"><span>大卫猩球</span><small>朝阳区 · 王四营乡广化大街官庄公园北角2号平房</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?q=%E5%8C%97%E4%BA%AC%20D%C2%B7A%C2%B7O%20coffee%28%E8%A5%BF%E8%A5%BF%E9%87%8C%E6%9D%91%E5%BA%97%29"><span>D·A·O coffee(西西里村店)</span><small>在 Apple 地图搜索</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E4%B8%9C%E5%9B%9B%E5%85%AD%E6%9D%A1%E7%9F%B3%E6%A1%A5%E8%83%A1%E5%90%8C%E7%94%B242%E5%8F%B7&amp;coordinate=39.930279%2C116.423353&amp;name=Enchanting%20Spell%E7%A6%8F%E5%92%92&amp;place-id=H2710I3F9452B6F1B78&amp;_provider=57879"><span>Enchanting Spell福咒</span><small>东城区 · 东四六条石桥胡同甲42号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E8%A5%BF%E5%9F%8E%E5%8C%BA%E8%A5%BF%E5%8D%95%E5%8C%97%E5%A4%A7%E8%A1%97180%E5%8F%B7%E8%A5%BF%E5%8D%95%E6%9B%B4%E6%96%B0%E5%9C%BAB1%2F%E5%9C%B0%E4%B8%8B2%E5%B1%82104%E3%80%81105&amp;coordinate=39.908363%2C116.375365&amp;name=GOLDENSPIKE%E9%87%91%E9%92%89%E5%AD%90%E5%92%96%E5%95%A1&amp;place-id=H2710I3F9AE14326525&amp;_provider=57879"><span>GOLDENSPIKE金钉子咖啡</span><small>西城区 · 西单北大街</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E9%A1%BA%E4%B9%89%E5%8C%BA%E9%BE%99%E6%B9%BE%E5%88%AB%E5%A2%85%E4%B8%9C%E5%8D%97%E9%97%A89-2&amp;coordinate=40.08143%2C116.509247&amp;name=GRANVISTA%20%E8%A7%82%E5%A2%83&amp;place-id=H2710I3F994583C9EDF&amp;_provider=57879"><span>GRANVISTA 观境</span><small>顺义区 · 龙湾别墅东南门9-2</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E6%9C%9D%E9%98%B3%E9%97%A8%E5%8C%97%E5%A4%A7%E8%A1%97%E4%B9%9912%E6%AD%A3&amp;coordinate=39.927106%2C116.437786&amp;name=GEESE%20CAFE&amp;place-id=H2710I3F9ADA75736AE&amp;_provider=57879"><span>Geese Cafe吉市啡馆</span><small>朝阳区 · 朝阳门北大街乙12正</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?q=%E5%8C%97%E4%BA%AC%20GeezCafe%E9%9B%86%E6%80%9D%E5%95%A1%E9%A6%86"><span>GeezCafe集思啡馆</span><small>在 Apple 地图搜索</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E8%B1%86%E8%85%90%E6%B1%A0%E8%83%A1%E5%90%8C21%E5%8F%B7%E8%A7%82%E4%B8%AD%E5%86%85&amp;coordinate=39.943962%2C116.396149&amp;name=HALF%20COFFEE(%E5%AE%8F%E6%81%A9%E8%A7%82%E5%BA%97)&amp;place-id=H2710I3F97A21EF8D5E&amp;_provider=57879"><span>HALF COFFEE(宏恩观店)</span><small>东城区 · 豆腐池胡同21号观中内</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E5%B9%BF%E6%B8%A0%E8%B7%AF1%E5%8F%B7%E5%88%9B1958%E5%9B%AD%E5%8C%BA3-6K&amp;coordinate=39.888082%2C116.512879&amp;name=HE27%20COFFEE%20LAB%E7%A0%94%E5%8F%91%E7%A9%BA%E9%97%B4&amp;place-id=H2710I3F991AC43E4BF&amp;_provider=57879"><span>HE27 COFFEE LAB</span><small>朝阳区 · 广渠路1号创1958园区3-6K</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?q=%E5%8C%97%E4%BA%AC%20ISSUE.01%28%E4%B8%9C%E5%9B%9B%E5%BA%97%29"><span>ISSUE.01(东四店)</span><small>在 Apple 地图搜索</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E8%A5%BF%E5%9F%8E%E5%8C%BA%E6%B3%95%E6%BA%90%E5%AF%BA%E5%90%8E%E8%A1%9715%E5%8F%B7&amp;coordinate=39.886662%2C116.36859&amp;name=JM%20Cafe(%E7%89%9B%E8%A1%97%E5%BA%97)&amp;place-id=H2710I3F98D9E1A68FB&amp;_provider=57879"><span>JM Cafe(牛街店)</span><small>西城区 · 法源寺后街15号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?q=%E5%8C%97%E4%BA%AC%20KAFE%20DOTTY%E5%A4%9A%E7%94%B0%E5%92%96%E5%95%A1%28%E5%85%B4%E9%9A%86%E5%85%AC%E5%9B%AD%E5%BA%97%29"><span>KAFE DOTTY多田咖啡(兴隆公园店)</span><small>在 Apple 地图搜索</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E5%B9%BF%E9%A1%BA%E5%8C%97%E5%A4%A7%E8%A1%9717%E5%8F%B7%E4%B8%9C%E6%B9%96%E6%AC%A2%E4%B9%90%E9%A2%82%E5%8C%97%E5%8C%BA1%E5%B1%8201%E5%B1%82A10&amp;coordinate=40.009607%2C116.466441&amp;name=KOSKOS%E5%8C%97%E6%AC%A7%E5%B0%8F%E9%A6%86&amp;place-id=H2710I3F98CF29013DA&amp;_provider=57879"><span>KOSKOS北欧小馆</span><small>朝阳区 · 广顺北大街</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?q=%E5%8C%97%E4%BA%AC%20LONG%20TALK"><span>LONG TALK</span><small>在 Apple 地图搜索</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E9%A1%BA%E4%B9%89%E5%8C%BA%E8%B5%B5%E5%85%A8%E8%90%A5%E9%95%87%E7%A8%B7%E5%B1%B1%E8%90%A5%E6%9D%91%E5%8C%97%E8%A1%973%E5%8F%B7&amp;coordinate=40.197182%2C116.550182&amp;name=L%C3%81N%20cafe%E8%93%9D%E5%92%96%E5%95%A1&amp;place-id=H2710I3F99A17754445&amp;_provider=57879"><span>LÁN cafe蓝咖啡</span><small>顺义区 · 赵全营镇稷山营村北街3号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E8%A5%BF%E6%89%93%E7%A3%A8%E5%8E%82%E8%A1%97228%E5%8F%B7(%E5%89%8D%E9%97%A8%E5%9C%B0%E9%93%81%E7%AB%99G%E4%B8%9C%E5%8D%97%E5%8F%A3%E6%AD%A5%E8%A1%8C160%E7%B1%B3)&amp;coordinate=39.898567%2C116.401396&amp;name=METAL%20HANDS%E9%93%81%E6%89%8B%E5%92%96%E5%95%A1%E5%88%B6%E9%80%A0%E5%B1%80(%E5%89%8D%E9%97%A8%E5%BA%97)&amp;place-id=H2710I3F926865AA6E3&amp;_provider=57879"><span>METAL HANDS(前门店)</span><small>东城区 · 西打磨厂街228号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%B5%B7%E6%B7%80%E5%8C%BA%E9%BE%99%E7%BF%94%E8%B7%AF%E4%B9%991%E5%8F%B7(%E5%8C%97%E6%9E%81%E5%AF%BA%E5%85%AC%E5%9B%AD%E5%8D%97%E9%83%A8)&amp;coordinate=39.98457%2C116.378013&amp;name=MOWU%E4%B9%A6%E5%B1%80&amp;place-id=H2710I3F99B614EF488&amp;_provider=57879"><span>MOWU书局</span><small>海淀区 · 龙翔路乙1号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?q=%E5%8C%97%E4%BA%AC%20MindMasterCoffee"><span>MindMasterCoffee</span><small>在 Apple 地图搜索</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E9%A1%BA%E4%B9%89%E5%8C%BA%E5%AE%89%E5%AF%8C%E8%A1%978%E5%8F%B7%E9%99%A21%E5%8F%B7%E6%A5%BC2%E5%B1%82202&amp;coordinate=40.112001%2C116.554371&amp;name=Neighbors%20Cafe%E5%86%85%E6%B3%A2%E5%84%BF%E5%92%96%E5%95%A1&amp;place-id=H2710I3F98F33847A10&amp;_provider=57879"><span>Neighbors Cafe内波儿咖啡</span><small>顺义区 · 安富街8号院1号楼2层202</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E5%B7%A5%E4%BA%BA%E4%BD%93%E8%82%B2%E5%9C%BA%E5%8C%97%E8%B7%AF26%E5%B9%A2Jing%20Yard%E4%BA%8C%E5%B1%82%E5%B9%B3%E5%8F%B0&amp;coordinate=39.931564%2C116.458495&amp;name=NiNiNi%20Coffee%20House&amp;place-id=H2710I3F98D47964FFE&amp;_provider=57879"><span>NiNiNi Coffee House</span><small>朝阳区 · 工人体育场北路</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E8%A5%BF%E5%9F%8E%E5%8C%BA%E9%AA%A1%E9%A9%AC%E5%B8%82%E5%A4%A7%E8%A1%97264%E5%8F%B7%E4%B8%AD%E6%B5%B7%E5%A4%A7%E5%90%89%E5%B7%B7%E6%96%87%E4%BF%9D%E5%8C%BA1%E5%8F%B7%E9%99%A2&amp;coordinate=39.887835%2C116.376411&amp;name=ONSITEEE(%E5%A4%A7%E5%90%89%E5%B7%B7%E5%BA%97)(%E6%9A%82%E5%81%9C%E8%90%A5%E4%B8%9A)&amp;place-id=H2710I3F99331C3C9C5&amp;_provider=57879"><span>ONSITEEE(大吉巷店)</span><small>西城区 · 暂停营业</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E5%9B%9B%E5%AD%A3%E6%98%9F%E6%B2%B3%E8%A5%BF%E8%B7%AF%E6%98%9F%E6%B2%B3%E6%B9%BE%E4%B8%80%E5%8F%B7%E9%99%A2%E8%A5%BF%E4%BE%A7%E6%BA%AA%E6%97%B6%E4%B8%80%E7%A9%BA%E9%97%B4%E5%86%85&amp;coordinate=39.928995%2C116.520141&amp;name=ONSITEEE(%E6%98%9F%E6%B2%B3%E6%B9%BE%E5%BA%97)&amp;place-id=H2710I3F97A75AAEAFD&amp;_provider=57879"><span>ONSITEEE·星河湾店</span><small>朝阳区 · 四季星河西路</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E5%8D%81%E9%87%8C%E5%B1%85%E6%98%9F%E7%81%AB%E8%A5%BF%E8%B7%AF16%E5%8F%B7%E4%B8%9C%E9%99%A2108%E5%8F%B7&amp;coordinate=39.951868%2C116.499457&amp;name=ONSITEEE(%E6%98%9F%E7%81%AB%E8%A5%BF%E8%B7%AF%E5%BA%97)&amp;place-id=H2710I3F97565963E87&amp;_provider=57879"><span>ONSITEEE</span><small>朝阳区 · 十里居星火西路16号东院108号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E5%85%89%E5%8D%8E%E5%8C%97%E4%B8%80%E8%A1%97%E5%8F%8C%E8%8A%B1%E5%9B%AD%E5%8D%97%E9%87%8C%E4%B8%89%E5%8C%BA19%E5%8F%B7%E6%A5%BC1-101&amp;coordinate=39.899062%2C116.459875&amp;name=ORIGINE-Coffee%26Bistro&amp;place-id=H2710I3F9692568FC87&amp;_provider=57879"><span>ORIGINE-Coffee&amp;Bistro</span><small>朝阳区 · 光华北一街</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?q=%E5%8C%97%E4%BA%AC%20OVERTONE%20%28%E5%8C%97%E6%96%B0%E6%A1%A5%E5%BA%97%29"><span>OVERTONE (北新桥店)</span><small>在 Apple 地图搜索</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E6%B9%96%E6%99%AF%E4%B8%9C%E8%B7%AF9%E5%8F%B7%E5%8C%97%E6%8A%95%E6%96%B0%E5%A5%A5%E8%B4%AD%E7%89%A9%E4%B8%AD%E5%BF%831F%E5%B1%82&amp;coordinate=40.001933%2C116.39407&amp;name=OVERTONE(%E5%8C%97%E6%8A%95%E6%96%B0%E5%A5%A5%E8%B4%AD%E7%89%A9%E4%B8%AD%E5%BF%83%E5%BA%97)&amp;place-id=H2710I3F97BD50CAF5B&amp;_provider=57879"><span>OVERTONE(北投新奥购物中心店)</span><small>朝阳区 · 湖景东路9号北投新奥购物中心1F层</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%80%80%E6%9F%94%E5%8C%BA%E6%80%80%E5%8C%97%E9%95%87%E6%B2%B3%E9%98%B2%E5%8F%A3%E6%9D%9164%E5%8F%B7&amp;coordinate=40.437623%2C116.672181&amp;name=PEAR%E6%A2%A8&amp;place-id=H2710I3F9922FD14FCB&amp;_provider=57879"><span>PEAR梨</span><small>怀柔区 · 怀北镇河防口村64号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?q=%E5%8C%97%E4%BA%AC%20SOLOIST%20SPECIALTY%20COFFEE%28%E4%B8%83%E4%B9%9D%E5%85%AB%E5%BA%97%29"><span>SOLOIST SPECIALTY COFFEE(七九八店)</span><small>在 Apple 地图搜索</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E8%A5%BF%E5%9F%8E%E5%8C%BA%E7%85%A4%E5%B8%82%E8%A1%97%E6%9D%A8%E6%A2%85%E7%AB%B9%E6%96%9C%E8%A1%9739%E5%8F%B7&amp;coordinate=39.895942%2C116.39296&amp;name=Soloist%20%E7%8B%AC%E5%A5%8F%E5%85%AC%E5%8F%B8(%E6%9D%A8%E6%A2%85%E7%AB%B9%E5%BA%97)&amp;place-id=H2710I3F80D1DB95DB6&amp;_provider=57879"><span>Soloist 独奏公司(杨梅竹店)</span><small>西城区 · 煤市街杨梅竹斜街39号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E9%A1%BA%E4%B9%89%E5%8C%BA%E5%9B%9B%E7%BA%AC%E4%B8%9C%E8%B7%AF8%E5%8F%B7&amp;coordinate=40.049202%2C116.663101&amp;name=TABUHE%20COFFEE&amp;place-id=H2710I3F9686BADD493&amp;_provider=57879"><span>TABUHE COFFEE</span><small>顺义区 · 四纬东路8号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E5%9B%BD%E5%AD%90%E7%9B%91%E8%A1%9776%E5%8F%B7&amp;coordinate=39.945367%2C116.409654&amp;name=TOWN%20HOUSE%20%E5%8C%97%E6%AC%A7%E5%92%96%E5%95%A1(%E5%9B%BD%E5%AD%90%E7%9B%91%E5%BA%97)&amp;place-id=H2710I3F96CEC552C07&amp;_provider=57879"><span>TOWN HOUSE 北欧咖啡(国子监店)</span><small>东城区 · 国子监街76号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E8%A5%BF%E6%80%BB%E5%B8%83%E8%83%A1%E5%90%8C86%E5%8F%B7(%E4%B8%9C%E5%8D%95%E5%9C%B0%E9%93%81%E7%AB%99F%E4%B8%9C%E5%8C%97%E5%8F%A3%E6%AD%A5%E8%A1%8C470%E7%B1%B3)&amp;coordinate=39.912052%2C116.418775&amp;name=TOWN%20HOUSE%20%E5%8C%97%E6%AC%A7%E5%92%96%E5%95%A1(%E8%A5%BF%E6%80%BB%E5%B8%83%E5%BA%97)&amp;place-id=H2710I3F99A08CFD349&amp;_provider=57879"><span>TOWN HOUSE 北欧咖啡(西总布店)</span><small>东城区 · 西总布胡同86号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E5%86%9C%E5%B1%95%E5%8D%97%E8%B7%AF%E7%94%B29%E5%8F%B71%E5%B9%A21%E5%B1%82106&amp;coordinate=39.934606%2C116.467768&amp;name=TRIPLE%20B%203B(CBD%E5%BA%97)&amp;place-id=H2710I3F992DFDC57BD&amp;_provider=57879"><span>TRIPLE B 3B(CBD店)</span><small>朝阳区 · 农展南路甲9号1幢1层106</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E5%AE%89%E5%AE%9A%E9%97%A8%E5%86%85%E5%A4%A7%E8%A1%97161%E5%8F%B7&amp;coordinate=39.944625%2C116.408175&amp;name=The%20Nostalgia(%E6%88%90%E8%B4%A4%E8%A1%97%E5%BA%97)&amp;place-id=H2710I3F9404699866F&amp;_provider=57879"><span>The Nostalgia(成贤街店)</span><small>东城区 · 安定门内大街161号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E4%B8%89%E9%87%8C%E5%B1%AF%E5%8C%97%E5%B0%8F%E8%A1%97%E4%B8%8E%E4%B8%89%E9%87%8C%E5%B1%AF%E8%A5%BF%E4%BA%94%E8%A1%97%E4%BA%A4%E5%8F%89%E5%8F%A3%E5%8C%9760%E7%B1%B3&amp;coordinate=39.943065%2C116.452519&amp;name=THEFUR&amp;place-id=H2710I3F9847F5FA22D&amp;_provider=57879"><span>Thefurstudios</span><small>朝阳区 · 三里屯北小街与三里屯西五街交叉口北6…</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E9%A1%BA%E4%B9%89%E5%8C%BA%E5%90%8E%E6%B2%99%E5%B3%AA%E9%BE%99%E6%B9%BE%E5%95%86%E8%A1%971-8A&amp;coordinate=40.082056%2C116.511542&amp;name=Tree%20Berry%20cafe&amp;place-id=H2710I3F979FDE5EA42&amp;_provider=57879"><span>Tree Berry cafe</span><small>顺义区 · 后沙峪龙湾商街1-8A</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E4%B8%9C%E5%9B%9B%E5%8C%97%E5%A4%A7%E8%A1%97496%E5%8F%B71%E5%B9%A2101&amp;coordinate=39.925765%2C116.417583&amp;name=UPLIFT%20Caf%C3%A9%20%26%20Taproom&amp;place-id=H2710I3F98CCEFDB448&amp;_provider=57879"><span>UPLIFT Café &amp; Taproom</span><small>东城区 · 东四北大街496号1幢101</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E9%A1%BA%E4%B9%89%E5%8C%BA%E4%BB%BB%E6%9D%8E%E8%B7%AF%E5%8D%97%E6%B2%B3%E6%AE%B531%E5%8F%B7&amp;coordinate=40.040687%2C116.729369&amp;name=Utopia%20the%20Shelter&amp;place-id=H2710I3F968DEDDCE8D&amp;_provider=57879"><span>Utopia the Shelter</span><small>顺义区 · 任李路南河段31号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E5%9C%B0%E5%AE%89%E9%97%A8%E4%B8%9C%E5%A4%A7%E8%A1%9797%E5%8F%B7(%E5%8D%97%E9%94%A3%E9%BC%93%E5%B7%B7%E5%9C%B0%E9%93%81%E7%AB%99A%E8%A5%BF%E5%8C%97%E5%8F%A3%E6%AD%A5%E8%A1%8C190%E7%B1%B3)&amp;coordinate=39.93363%2C116.400267&amp;name=VOYAGE%20COFFEE%20Espresso(%E5%8D%97%E9%94%A3%E9%BC%93%E5%B7%B7%E5%BA%97)&amp;place-id=H2710I3F9268F1F6C45&amp;_provider=57879"><span>VOYAGE COFFEE Espresso(南锣鼓巷店)</span><small>东城区 · 地安门东大街97号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E7%99%BE%E5%AD%90%E6%B9%BE%E8%93%9D%E6%A2%A6%E6%96%87%E5%88%9B%E5%9B%AD3-4-5&amp;coordinate=39.888596%2C116.513016&amp;name=Wooof%E5%B0%8F%E7%8B%97%E5%92%96%E5%95%A1%E5%BA%97&amp;place-id=H2710I3F97BC2766697&amp;_provider=57879"><span>Wooof小狗咖啡店</span><small>朝阳区 · 百子湾蓝梦文创园3-4-5</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E8%A5%BF%E5%9F%8E%E5%8C%BA%E4%B8%89%E4%BA%95%E8%83%A1%E5%90%8C26%E5%8F%B7&amp;coordinate=39.897474%2C116.390897&amp;name=ZENG%E9%A4%90%E5%8E%85%E5%89%A7%E5%9C%BA%E5%BA%97(%E5%89%8D%E9%97%A8%E5%BA%97)&amp;place-id=H2710I3F96846ECF94D&amp;_provider=57879"><span>ZENG餐厅剧场店(前门店)</span><small>西城区 · 三井胡同26号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E5%B0%86%E5%8F%B0%E4%B8%9C%E8%B7%AF23%E5%8F%B7%E5%B0%86%E5%BA%9C%E5%85%AC%E5%9B%AD%E5%8D%97%E5%8C%BA%E5%8C%97%E9%97%A8&amp;coordinate=39.97314%2C116.510847&amp;name=belo%20park%20%E5%BD%BC%E8%90%BD%E5%85%AC%E5%9B%AD&amp;place-id=H2710I3F97F21B6F573&amp;_provider=57879"><span>belo park 彼落公园</span><small>朝阳区 · 将台东路23号将府公园南区北门</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E7%A7%80%E6%B0%B4%E4%B8%9C%E8%A1%971%E5%8F%B7%E5%9C%AD%E4%BA%9A%E9%82%A3%E5%A4%A7%E4%BD%BF%E9%A6%86%E9%A9%AC%E8%B7%AF%E5%AF%B9%E9%9D%A2&amp;coordinate=39.916336%2C116.449427&amp;name=il%20gatto%20coffee%E6%84%8F%E5%92%96%E5%A4%9A%E5%92%96%E5%95%A1(%E6%97%A5%E5%9D%9B%E5%BA%97)&amp;place-id=H2710I3F94883AD1363&amp;_provider=57879"><span>il gatto coffee意咖多咖啡(日坛店)</span><small>朝阳区 · 秀水东街1号圭亚那大使馆马路对面</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E9%AA%8F%E8%B1%AA%E4%B8%AD%E5%A4%AE%E5%B9%BF%E5%9C%BAA7-7%E5%95%86%E9%93%BA&amp;coordinate=39.931374%2C116.477768&amp;name=jamaicablue%20fine%20coffees(%E4%B8%AD%E5%A4%AE%E5%B9%BF%E5%9C%BA%E5%BA%97)&amp;place-id=H2710I3F92685004E6F&amp;_provider=57879"><span>jamaicablue fine coffees(中央广场店)</span><small>朝阳区 · 骏豪中央广场A7-7商铺</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E4%B8%9C%E5%9B%9B%E5%8C%97%E5%A4%A7%E8%A1%97125%E5%8F%B7%E7%94%B2(%E5%8C%97%E6%96%B0%E6%A1%A5%E5%9C%B0%E9%93%81%E7%AB%99C%E4%B8%9C%E5%8D%97%E5%8F%A3%E6%AD%A5%E8%A1%8C330%E7%B1%B3)&amp;coordinate=39.937707%2C116.416827&amp;name=self%20coffee&amp;place-id=H2710I3F949E9039A44&amp;_provider=57879"><span>self coffee</span><small>东城区 · 东四北大街125号甲</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?q=%E5%8C%97%E4%BA%AC%20songmont%E5%B1%B1%E4%B8%8B%E6%9C%89%E6%9D%BE"><span>songmont山下有松</span><small>在 Apple 地图搜索</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E8%8D%89%E5%9C%BA%E5%9C%B0%E5%9B%BD%E9%99%85%E8%89%BA%E6%9C%AF%E6%9D%91114%E5%8F%B7&amp;coordinate=39.998327%2C116.505831&amp;name=twig%20coffee%C2%B7%E6%9E%9D%E9%97%B4&amp;place-id=H2710I3F98D610546EC&amp;_provider=57879"><span>twig coffee·枝间</span><small>朝阳区 · 草场地国际艺术村114号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E8%A5%BF%E5%9F%8E%E5%8C%BA%E8%B5%B5%E7%99%BB%E7%A6%B9%E8%B7%AF463%E5%8F%B7&amp;coordinate=39.924112%2C116.364847&amp;name=wood%20one%20tail%20fish%E6%9C%A8%E5%B0%BE%E9%B1%BC(%E7%99%BD%E5%A1%94%E5%AF%BA%E5%BA%97)&amp;place-id=H2710I3F98F33817B17&amp;_provider=57879"><span>wood one tail fish木尾鱼(白塔寺店)</span><small>西城区 · 赵登禹路463号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E8%A5%BF%E5%9F%8E%E5%8C%BA%E6%9D%A8%E6%A2%85%E7%AB%B9%E6%96%9C%E8%A1%9777%E5%8F%B7&amp;coordinate=39.895578%2C116.391688&amp;name=%E4%B8%80%E4%BB%8B%E9%87%8E%E7%94%9FCOFFEE&amp;place-id=H2710I3F964B9C9E97B&amp;_provider=57879"><span>一介野生COFFEE</span><small>西城区 · 杨梅竹斜街77号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E5%8D%8A%E5%A3%81%E5%BA%971%E5%8F%B7%E6%96%87%E5%8C%96%E4%BA%A7%E4%B8%9A%E5%9B%ADB204&amp;coordinate=39.888887%2C116.523452&amp;name=%E4%B8%80%E7%A6%BE%E9%9A%8F%E5%96%9Ccoffee&amp;place-id=H2710I3F97F8E120E09&amp;_provider=57879"><span>一禾随喜coffee</span><small>朝阳区 · 半壁店1号文化产业园B204</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E8%A5%BF%E5%9F%8E%E5%8C%BA%E4%B8%83%E4%BA%95%E8%83%A1%E5%90%8C11%E5%8F%B7%E9%99%A23-4%E5%8F%B7%E6%88%BF&amp;coordinate=39.885391%2C116.370919&amp;name=%E4%B8%89%E5%B7%9D&amp;place-id=H2710I3F99321C6AAB5&amp;_provider=57879"><span>三川</span><small>西城区 · 七井胡同11号院3-4号房</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E8%A5%BF%E5%9F%8E%E5%8C%BA%E6%95%99%E5%AD%90%E8%83%A1%E5%90%8C28%E5%8F%B72%E5%B9%A2&amp;coordinate=39.886972%2C116.368209&amp;name=%E4%B8%89%E5%BF%98%E6%B9%96coffee%26bar(%E7%89%9B%E8%A1%97%E5%BA%97)&amp;place-id=H2710I3F976E8B0986B&amp;_provider=57879"><span>三忘湖coffee&amp;bar(牛街店)</span><small>西城区 · 教子胡同28号2幢</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E8%A5%BF%E5%9F%8E%E5%8C%BA%E5%8C%97%E4%B8%89%E7%8E%AF%E4%B8%AD%E8%B7%AF20%E5%8F%B7%E5%8C%97%E8%BE%B9%E6%B9%96%E8%BE%B9&amp;coordinate=39.967178%2C116.375021&amp;name=%E4%B8%89%E5%BF%98%E6%B9%96%E5%92%96%E5%95%A1(%E5%8F%8C%E7%A7%80%E5%85%AC%E5%9B%AD%E5%BA%97)&amp;place-id=H2710I3F97A72ABA98A&amp;_provider=57879"><span>三忘湖咖啡(双秀公园店)</span><small>西城区 · 北三环中路20号北边湖边</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%80%80%E6%9F%94%E5%8C%BA%E6%B8%A4%E6%B5%B7%E9%95%87%E6%B4%9E%E5%BA%84%E8%B7%AF%E6%B4%9E%E5%8F%B0%E6%9D%91297%E5%8F%B7&amp;coordinate=40.434575%2C116.439275&amp;name=%E4%BA%95%E9%82%BB%E6%A0%97%E6%9E%97%E8%8A%B1%E5%9B%AD%E6%B0%91%E5%AE%BF&amp;place-id=H2710I3F9527087BF80&amp;_provider=57879"><span>井邻栗林花园民宿</span><small>怀柔区 · 渤海镇洞庄路洞台村297号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?q=%E5%8C%97%E4%BA%AC%20%E4%BB%99%E4%B9%A1%E6%BA%AA%E6%B5%81%E5%92%96%E5%95%A1"><span>仙乡溪流咖啡</span><small>在 Apple 地图搜索</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?q=%E5%8C%97%E4%BA%AC%20%E5%85%B0%E7%8F%88%E7%90%B2"><span>兰珈琲</span><small>在 Apple 地图搜索</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E4%B8%9C%E5%9B%9B%E5%8D%97%E5%A4%A7%E8%A1%9772%E5%8F%B7(%E4%B8%9C%E5%9B%9B%E5%9C%B0%E9%93%81%E7%AB%99C%E4%B8%9C%E5%8D%97%E5%8F%A3%E6%AD%A5%E8%A1%8C360%E7%B1%B3)&amp;coordinate=39.92173%2C116.417781&amp;name=%E5%8C%97%E4%BA%AC%E7%BA%B8%E4%B8%8A%E5%A3%B0%E9%9F%B3%E4%B9%A6%E5%BA%97(%E4%B8%9C%E5%9B%9B%E5%BA%97)&amp;place-id=H2710I3F943D6782B37&amp;_provider=57879"><span>北京纸上声音书店(东四店)</span><small>东城区 · 东四南大街72号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E9%BC%93%E6%A5%BC%E8%A5%BF%E5%A4%A7%E8%A1%97%E4%B8%8E%E9%92%9F%E6%A5%BC%E6%B9%BE%E8%83%A1%E5%90%8C%E4%BA%A4%E5%8F%89%E5%8F%A3%E8%A5%BF%E5%8C%9720%E7%B1%B3&amp;coordinate=39.94081%2C116.394895&amp;name=%E5%8C%97%E4%BA%AC%E9%9B%A8%E7%87%95%C2%B7%E4%B8%BB%E9%A2%98%E5%92%96%E5%95%A1&amp;place-id=H2710I3F98D9538C9CA&amp;_provider=57879"><span>燕泊coffee</span><small>东城区 · 鼓楼西大街与钟楼湾胡同交叉口西北20米</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E8%8A%B1%E5%AE%B6%E5%9C%B0%E5%8D%97%E9%87%8C5%E5%8F%B7%E6%A5%BC%E4%B8%B4%E8%A1%97%E5%BA%95%E5%95%86&amp;coordinate=39.979024%2C116.468815&amp;name=%E5%8D%97%E4%BA%94%E5%92%96%E5%95%A1&amp;place-id=H2710I3F9446152C414&amp;_provider=57879"><span>南五咖啡</span><small>朝阳区 · 花家地南里5号楼临街底商</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E9%A1%BA%E4%B9%89%E5%8C%BA%E8%B5%B5%E5%85%A8%E8%90%A5%E9%95%87%E7%A8%B7%E5%B1%B1%E8%90%A5%E6%9D%91%E5%8C%97%E4%B8%80%E8%A1%9751%E5%8F%B7&amp;coordinate=40.195827%2C116.549078&amp;name=%E5%92%96%E5%95%A1%E5%95%86%E5%BA%97%2Fghost&amp;place-id=H2710I3F9895C1FED36&amp;_provider=57879"><span>咖啡商店/ghost</span><small>顺义区 · 赵全营镇稷山营村北一街51号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E9%BB%84%E5%AF%BA%E5%A4%A7%E8%A1%97%E7%94%B28%E5%8F%B717%E5%B9%A2-1%E8%87%B323%E5%B9%A2-1&amp;coordinate=39.96014%2C116.403486&amp;name=%E5%96%8F%E7%94%BA%E5%92%96%E5%95%A1NODDINCOFFEE(%E6%9F%B3%E8%8D%AB%E5%85%AC%E5%9B%AD%E5%BA%97)&amp;place-id=H2710I3F97AD04E364D&amp;_provider=57879"><span>喏町咖啡NODDIN COFFEE(柳荫公园店)</span><small>东城区 · 黄寺大街甲8号17幢-1至23幢-1</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E4%BA%94%E9%81%93%E8%90%A5%E8%83%A1%E5%90%8C54%E5%8F%B7(%E9%9B%8D%E5%92%8C%E5%AE%AB%E5%9C%B0%E9%93%81%E7%AB%99G%E5%8F%A3%E6%AD%A5%E8%A1%8C300%E7%B1%B3)&amp;coordinate=39.948375%2C116.412554&amp;name=%E5%96%9C%E5%B0%8F%E8%91%B5%C2%B7%E8%9E%8D%E5%90%88%E7%A7%81%E6%88%BF%E8%8F%9C&amp;place-id=H2710I3F999FEB9412F&amp;_provider=57879"><span>喜小葵·Noodle Lab</span><small>东城区 · 五道营胡同54号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E6%9C%9D%E9%98%B3%E5%85%AC%E5%9B%AD%E5%8D%97%E8%B7%AF1%E5%8F%B7%E6%9C%9D%E9%98%B3%E5%85%AC%E5%9B%AD(%E4%B8%9C%E5%8D%97%E8%A7%92)&amp;coordinate=39.934351%2C116.48807&amp;name=%E5%96%9C%E5%B2%B8%E5%92%96%E5%95%A1&amp;place-id=H2710I3F9895E83C258&amp;_provider=57879"><span>喜岸咖啡</span><small>朝阳区 · 朝阳公园南路1号朝阳公园</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%88%BF%E5%B1%B1%E5%8C%BA%E5%91%A8%E5%8F%A3%E5%BA%97%E9%95%87%E9%BB%84%E5%B1%B1%E5%BA%97%E6%9D%91%E8%A5%BF%E5%AE%9D%E6%B6%9E%E8%B7%AF%E5%8C%97250%E7%B1%B3&amp;coordinate=39.697251%2C115.845282&amp;name=%E5%9D%A1%E5%B3%B0cafe(%E6%9A%82%E5%81%9C%E8%90%A5%E4%B8%9A)&amp;place-id=H2710I3F9557A940815&amp;_provider=57879"><span>坡峰cafe</span><small>房山区 · 暂停营业</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E5%A5%A5%E6%9E%97%E5%8C%B9%E5%85%8B%E6%A3%AE%E6%9E%97%E5%85%AC%E5%9B%AD%E5%8D%97%E5%9B%AD%E4%B8%9C%E5%8D%97%E7%AB%B9%E6%9E%97&amp;coordinate=40.012624%2C116.400077&amp;name=%E5%A5%A5%E6%A3%AE%E4%B9%A6%E5%B1%80(%E7%AB%B9%E6%9E%97%E5%BA%97)&amp;place-id=H2710I3F952C5CFA990&amp;_provider=57879"><span>奥森书局(竹林店)</span><small>朝阳区 · 奥林匹克森林公园南园东南竹林</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E8%A5%BF%E5%9F%8E%E5%8C%BA%E9%AA%A1%E9%A9%AC%E5%B8%82%E5%A4%A7%E8%A1%9720%E5%8F%B7%E9%99%A2%E4%B8%80%E5%8C%BA2%E5%8F%B7%E6%A5%BC1%E5%B1%82F120(%E4%B8%AD%E6%B5%B7%E9%87%91%E8%9E%8D%E4%B8%AD%E5%BF%834%E5%8F%B7%E6%A5%BC)&amp;coordinate=39.888695%2C116.375163&amp;name=%E5%A6%82%E6%98%AF%C2%B7%E4%B8%AD%E5%9B%BD%E5%B1%B1%E5%B7%9D%E8%8C%B6%E9%A3%9F&amp;place-id=H2710I3F99B868CBDBA&amp;_provider=57879"><span>如是</span><small>西城区 · 骡马市大街</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E5%8C%96%E5%AE%B6%E8%83%A1%E5%90%8C%E4%B8%8E%E6%9C%9D%E5%A4%96%E5%8D%97%E8%A1%97%E4%BA%A4%E5%8F%89%E5%8F%A3%E4%B8%9C%E5%8D%9720%E7%B1%B3&amp;coordinate=39.921845%2C116.448882&amp;name=%E5%B0%8F%E5%8D%96%E9%83%A8%E5%92%96%E5%95%A1(%E5%8C%96%E5%AE%B6%E6%A5%BC%E5%BA%97)&amp;place-id=H2710I3F92691A5BD05&amp;_provider=57879"><span>小卖部咖啡(化家楼店)</span><small>朝阳区 · 化家胡同与朝外南街交叉口东南20米</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E7%9F%B3%E6%99%AF%E5%B1%B1%E5%8C%BA%E8%80%81%E5%B1%B1%E5%9F%8E%E5%B8%82%E4%BC%91%E9%97%B2%E5%85%AC%E5%9B%AD1%E5%8F%B7&amp;coordinate=39.913496%2C116.219914&amp;name=%E5%B1%B1%E4%B9%9F%20Park&amp;place-id=H2710I3F97B8BB29A4B&amp;_provider=57879"><span>山也Park</span><small>石景山区 · 老山城市休闲公园1号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?q=%E5%8C%97%E4%BA%AC%20%E5%B9%BF%E9%98%B3%E4%B9%A6%E9%99%A2%E6%A3%AE%E6%9E%97%E9%A4%90%E5%8E%85"><span>广阳书院森林餐厅</span><small>在 Apple 地图搜索</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E9%97%A8%E5%A4%B4%E6%B2%9F%E5%8C%BA&amp;coordinate=40.043929%2C116.044365&amp;name=%E5%BC%AF%E9%81%93(%E6%9A%82%E5%81%9C%E8%90%A5%E4%B8%9A)&amp;place-id=H2710I3F92685703E5A&amp;_provider=57879"><span>弯道</span><small>门头沟区 · 暂停营业</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E5%AE%89%E5%AE%9A%E9%97%A8%E8%A1%97%E9%81%93%E5%AE%9D%E9%92%9E%E8%83%A1%E5%90%8C10%E5%8F%B7&amp;coordinate=39.947764%2C116.399563&amp;name=%E5%BD%BC%E6%99%82%E5%92%96%E5%95%A1&amp;place-id=H2710I3F97ABE4B0492&amp;_provider=57879"><span>彼時咖啡</span><small>东城区 · 安定门街道宝钞胡同10号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%B5%B7%E6%B7%80%E5%8C%BA%E5%8C%97%E5%A4%A7%E7%95%85%E6%98%A5%E5%9B%AD1%E5%8F%B7(%E5%8C%97%E5%A4%A7%E8%B6%85%E5%B8%82%E5%8F%91%E8%B6%85%E5%B8%82%E8%A5%BF%E4%BE%A7%E6%B2%B3%E7%95%94%E5%BA%AD%E9%99%A2)&amp;coordinate=39.994239%2C116.300506&amp;name=%E6%96%AF%E5%A4%9A%E6%A0%BC%E4%B9%A6%E4%B9%A1&amp;place-id=H2710I3F92683F8C939&amp;_provider=57879"><span>斯多格书乡</span><small>海淀区 · 北大畅春园1号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E6%98%9F%E7%81%AB%E8%A5%BF%E8%B7%AF%E5%8D%97%E5%8D%81%E9%87%8C%E5%B1%8516%E5%8F%B7%E9%99%A2%E4%B8%9C%E4%BE%A7%E9%99%A2&amp;coordinate=39.951246%2C116.500105&amp;name=%E6%99%93%E5%9B%AD&amp;place-id=H2710I3F926861FEBC1&amp;_provider=57879"><span>晓园</span><small>朝阳区 · 星火西路南十里居16号院东侧院</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E9%A1%BA%E4%B9%89%E5%8C%BA%E8%A3%95%E5%BA%86%E8%B7%AF26%E5%8F%B7%E9%99%A22%E5%8F%B7%E6%A5%BC&amp;coordinate=40.09409%2C116.538565&amp;name=%E6%9C%A8%E9%87%8E%E8%A5%BF%E9%A4%90%E5%8E%85&amp;place-id=H2710I3F99A4D426391&amp;_provider=57879"><span>木野西餐厅</span><small>顺义区 · 裕庆路26号院2号楼</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?q=%E5%8C%97%E4%BA%AC%20%E6%A8%A1%E8%8C%83%E4%B9%A6%E5%B1%80%E8%AF%97%E7%A9%BA%E9%97%B4%E5%92%96%E5%95%A1%E5%8E%85%28%E6%9A%82%E5%81%9C%E8%90%A5%E4%B8%9A%29"><span>模范书局诗空间咖啡厅(暂停营业)</span><small>在 Apple 地图搜索</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?q=%E5%8C%97%E4%BA%AC%20%E6%B0%B8%E7%92%9E%E5%92%96%E5%95%A1%28%E5%8C%97%E4%BA%AC%E6%95%85%E5%AE%AB%E5%BA%97%29"><span>永璞咖啡(北京故宫店)</span><small>在 Apple 地图搜索</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E5%B9%BF%E6%B8%A0%E4%B8%9C%E8%B7%AF2%E5%8F%B73-10%E8%A5%BF%E5%8D%97%E8%A7%92%E5%B9%B3%E6%88%BF&amp;coordinate=39.886998%2C116.512544&amp;name=%E6%B0%B8%E7%94%9F%E5%92%96%E5%95%A1Yosen%20coffee&amp;place-id=H2710I3F97B8BB57CC4&amp;_provider=57879"><span>永生咖啡Yosen coffee</span><small>朝阳区 · 广渠东路2号3-10西南角平房</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E5%9B%BD%E5%AD%90%E7%9B%9137%E5%8F%B7(77%E6%96%87%E5%88%9B%E5%9B%BD%E5%AD%90%E7%9B%91%E6%AD%A3%E5%AF%B9%E9%9D%A2)&amp;coordinate=39.945505%2C116.410736&amp;name=%E6%B4%84%E6%B8%B8Swim%20cafe&amp;place-id=H2710I3F992345DF984&amp;_provider=57879"><span>洄游Swim cafe</span><small>东城区 · 国子监37号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E6%9C%9B%E4%BA%AC%E8%A1%97200%E5%8F%B7&amp;coordinate=40.000359%2C116.479064&amp;name=%E6%BC%AB%E5%92%96%E5%95%A1MAAN%20COFFEE(%E6%9C%9B%E4%BA%AC%E5%BA%97)&amp;place-id=H2710I3F92681E1F98B&amp;_provider=57879"><span>漫咖啡MAAN COFFEE(望京店)</span><small>朝阳区 · 望京街200号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%88%BF%E5%B1%B1%E5%8C%BA%E4%BD%9B%E5%AD%90%E5%BA%84%E4%B9%A1%E9%BB%91%E9%BE%99%E8%A7%82%E8%B7%AF2%E5%8F%B7%E9%99%A215%E5%8F%B7%E6%A5%BC%E4%B8%9C%E4%BE%A7100%E7%B1%B3&amp;coordinate=39.819126%2C115.899307&amp;name=%E6%BE%9CLan%20Cafe&amp;place-id=H2710I3F992E057D233&amp;_provider=57879"><span>澜Lan Cafe</span><small>房山区 · 佛子庄乡黑龙观路</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E9%A1%BA%E4%B9%89%E5%8C%BA%E5%AE%89%E5%AE%81%E8%A1%977%E5%8F%B7%E9%99%A212%E5%8F%B7%E6%A5%BC1%E5%B1%82108(%E5%B0%8F%E5%8C%BA%E5%86%85%E9%9D%A0%E8%BF%91%E5%8C%97%E9%97%A8)&amp;coordinate=40.087508%2C116.54293&amp;name=%E7%90%A5%E7%8F%80%E5%B7%9D%E7%8F%88%E5%95%A1(%E9%A2%84%E7%BA%A6%E5%88%B6)&amp;place-id=H2710I3F944AFF1AEBC&amp;_provider=57879"><span>琥珀川珈啡(预约制)</span><small>顺义区 · 安宁街7号院12号楼1层108</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E6%9C%9D%E5%86%85%E5%A4%A7%E8%A1%9781%E5%8F%B7(%E4%B8%9C%E5%8C%97%E8%A7%92)&amp;coordinate=39.92499%2C116.429636&amp;name=%E7%99%BC%E7%A6%8Ffafu%20Bistro%C2%B7Cafe&amp;place-id=H2710I3F98D335A0FA7&amp;_provider=57879"><span>發福fafu</span><small>东城区 · 朝内大街81号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?q=%E5%8C%97%E4%BA%AC%20%E7%AB%8B%E6%9E%9D%E8%8C%B6%E9%A6%86"><span>立枝茶馆</span><small>在 Apple 地图搜索</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E8%A5%BF%E5%9F%8E%E5%8C%BA%E4%BB%80%E5%88%B9%E6%B5%B7%E8%A1%97%E9%81%93%E5%89%8D%E6%B5%B7%E4%B8%9C%E6%B2%BF22%E5%8F%B73%E5%B1%82-4%E5%B1%82&amp;coordinate=39.938976%2C116.394115&amp;name=%E7%B3%96%E6%88%BF%E5%92%96%E5%95%A1(%E4%BB%80%E5%88%B9%E6%B5%B7%E5%BA%97)&amp;place-id=H2710I3F950FFB24DF2&amp;_provider=57879"><span>糖房咖啡(什刹海店)</span><small>西城区 · 什刹海街道前海东沿22号3层-4层</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E6%B2%99%E4%BA%95%E8%83%A1%E5%90%8C%E4%B8%8E%E5%8D%97%E9%94%A3%E9%BC%93%E5%B7%B7%E4%BA%A4%E5%8F%89%E5%8F%A3%E8%A5%BF20%E7%B1%B3&amp;coordinate=39.937818%2C116.402966&amp;name=%E7%B3%96%E6%88%BF%E5%92%96%E5%95%A1(%E5%8D%97%E9%94%A3%E5%BA%97)&amp;place-id=H2710I3F9946E6694CF&amp;_provider=57879"><span>糖房咖啡(南锣店)</span><small>东城区 · 沙井胡同与南锣鼓巷交叉口西20米</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E8%8F%8A%E5%84%BF%E8%83%A1%E5%90%8C107%E5%8F%B7&amp;coordinate=39.93918%2C116.40345&amp;name=%E7%B3%96%E6%88%BF%E5%92%96%E5%95%A1(%E5%8D%97%E9%94%A3%E9%BC%93%E5%B7%B7%E5%BA%97)&amp;place-id=H2710I3F9268C67398C&amp;_provider=57879"><span>糖房咖啡(南锣鼓巷店)</span><small>东城区 · 菊儿胡同107号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E5%8D%97%E6%B2%B3%E6%B2%BF5%E5%8F%B7(%E5%8F%8B%E6%96%B9%E5%AE%BE%E9%A6%86)(%E9%87%91%E9%B1%BC%E8%83%A1%E5%90%8C%E5%9C%B0%E9%93%81%E7%AB%99C%E8%A5%BF%E5%8D%97%E5%8F%A3%E6%AD%A5%E8%A1%8C410%E7%B1%B3)&amp;coordinate=39.914266%2C116.406378&amp;name=%E7%B3%96%E6%88%BF%E5%92%96%E5%95%A1(%E6%95%85%E5%AE%AB%E5%BA%97)&amp;place-id=H2710I3F9755D6B118F&amp;_provider=57879"><span>糖房咖啡(故宫店)</span><small>东城区 · 南河沿5号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E9%99%B6%E5%AE%B6%E6%B9%BE1824-1%E5%8F%B7&amp;coordinate=39.904953%2C116.544381&amp;name=%E7%BA%A2%E6%9D%AF%E5%AD%90Red%20Cup%20Cafe&amp;place-id=H2710I3F9ADE7D7D52C&amp;_provider=57879"><span>红杯子Red Cup Cafe</span><small>朝阳区 · 陶家湾1824-1号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E8%A5%BF%E5%9F%8E%E5%8C%BA%E9%98%9C%E6%88%90%E9%97%A8%E5%A4%96%E5%A4%A7%E8%A1%976%E5%8F%B7%E5%BA%95%E5%95%86(%E9%98%9C%E6%88%90%E9%97%A8%E5%9C%B0%E9%93%81%E7%AB%99D%E8%A5%BF%E5%8D%97%E5%8F%A3%E6%AD%A5%E8%A1%8C210%E7%B1%B3)&amp;coordinate=39.922785%2C116.35282&amp;name=%E7%BA%B8%E4%B8%8A%E5%A3%B0%E9%9F%B3%E4%B9%A6%E5%BA%97%20(%E9%98%9C%E6%88%90%E9%97%A8%E5%BA%97)&amp;place-id=H2710I3F9268523DC56&amp;_provider=57879"><span>纸上声音书店 (阜成门店)</span><small>西城区 · 阜成门外大街6号底商</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?q=%E5%8C%97%E4%BA%AC%20%E7%BA%B8%E4%B8%8A%E5%A3%B0%E9%9F%B3%E4%B9%A6%E5%BA%97%28%E5%89%8D%E9%97%A8%E5%BA%97%29"><span>纸上声音书店(前门店)</span><small>在 Apple 地图搜索</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E5%8D%8F%E4%BD%9C%E8%83%A1%E5%90%8C40%E5%8F%B78%E5%B9%A2(%E5%BC%A0%E8%87%AA%E5%BF%A0%E8%B7%AF%E5%9C%B0%E9%93%81%E7%AB%99D%E8%A5%BF%E5%8D%97%E5%8F%A3%E6%AD%A5%E8%A1%8C430%E7%B1%B3)&amp;coordinate=39.932744%2C116.412534&amp;name=%E8%87%AA%E5%A6%82ZSPACE%C2%B7%E8%89%BA%E6%9C%AF%E7%A9%BA%E9%97%B4&amp;place-id=H2710I3F92686C49BEF&amp;_provider=57879"><span>Z SPACE</span><small>东城区 · 协作胡同40号8幢</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E5%BD%A9%E8%99%B9%E8%B7%AF2-6%E5%8F%B7%E7%94%B5%E9%80%9A%E5%88%9B%E6%84%8F%E5%B9%BF%E5%9C%BA7b%E8%8D%89%E5%9B%BE%E5%B7%A5%E5%9D%8ACOLMO&amp;coordinate=39.993552%2C116.502346&amp;name=%E8%8D%89%E5%9B%BE%E5%B7%A5%E5%9D%8A%E4%B9%A6%E5%BA%97(798%E5%BA%97)&amp;place-id=H2710I3F992C475D40A&amp;_provider=57879"><span>草图工坊书店(798店)</span><small>朝阳区 · 彩虹路2-6号电通创意广场7b草图工…</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%B5%B7%E6%B7%80%E5%8C%BA%E6%96%B0%E5%BB%BA%E5%AE%AB%E9%97%A8%E8%B7%AF2%E5%8F%B7%E6%B5%B7%E6%B7%80%E5%85%AC%E5%9B%AD%E9%85%8D%E5%A5%97%E6%9C%8D%E5%8A%A1%E7%94%A8%E6%88%BF8%E5%8F%B7%E4%B8%80%E5%B1%82&amp;coordinate=39.98691%2C116.296985&amp;name=%E8%A5%BF%E8%8A%B1%E5%9B%AD&amp;place-id=H2710I3F99446B0B171&amp;_provider=57879"><span>西花园</span><small>海淀区 · 新建宫门路</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E8%A5%BF%E5%9F%8E%E5%8C%BA%E8%A5%BF%E7%A0%96%E8%83%A1%E5%90%8C86%E5%8F%B7&amp;coordinate=39.884117%2C116.370857&amp;name=%E8%A7%A6%E6%B8%A9%E9%9B%86&amp;place-id=H2710I3F99BBB62CD4D&amp;_provider=57879"><span>触温集</span><small>西城区 · 西砖胡同86号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%B5%B7%E6%B7%80%E5%8C%BA%E6%96%B0%E5%BB%BA%E5%AE%AB%E9%97%A8%E8%B7%AF2%E5%8F%B7%E6%B5%B7%E6%B7%80%E5%85%AC%E5%9B%AD%E9%85%8D%E5%A5%97%E6%9C%8D%E5%8A%A1%E7%94%A8%E6%88%BF%E4%B8%80%E5%B1%826%E5%8F%B7&amp;coordinate=39.986444%2C116.292816&amp;name=%E8%AE%A8%E6%BA%90%E4%B9%A6%E5%B1%8B&amp;place-id=H2710I3F99446F911B2&amp;_provider=57879"><span>讨源书屋</span><small>海淀区 · 新建宫门路</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%B0%E5%8F%B0%E5%8C%BA%E6%A7%90%E6%88%BF%E8%B7%AF42%E5%8F%B7&amp;coordinate=39.818606%2C116.385341&amp;name=%E9%81%96%E7%BC%98%E8%88%8D%E6%A3%AE%E6%9E%97%E4%B9%A6%E5%B1%8B&amp;place-id=H2710I3F96CF0E5E57E&amp;_provider=57879"><span>遖缘舍森林书屋</span><small>丰台区 · 槐房路42号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%9C%9D%E9%98%B3%E5%8C%BA%E9%A1%BA%E7%99%BD%E8%B7%AF8%E5%8F%B7&amp;coordinate=40.041602%2C116.504983&amp;name=%E9%87%8C%E7%99%BD%E7%9A%84%E5%92%96%E5%95%A1%E5%8E%85%20White%20Cafe&amp;place-id=H2710I3F97F8BAE0E9A&amp;_provider=57879"><span>里白的咖啡店</span><small>朝阳区 · 顺白路8号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E8%A5%BF%E5%9F%8E%E5%8C%BA%E5%AE%A3%E6%AD%A6%E9%97%A8%E5%A4%96%E5%A4%A7%E8%A1%97107%E5%8F%B7(%E5%AE%A3%E6%AD%A6%E9%97%A8%E5%9C%B0%E9%93%81%E7%AB%99G%E4%B8%9C%E5%8D%97%E5%8F%A3%E6%AD%A5%E8%A1%8C410%E7%B1%B3)&amp;coordinate=39.895342%2C116.374055&amp;name=%E9%97%A8%E6%9C%89%E8%B7%AFconnection%20(%E5%AE%A3%E6%AD%A6%E9%97%A8)&amp;place-id=H2710I3F987B43EF9D4&amp;_provider=57879"><span>门有路咖啡coffee</span><small>西城区 · 宣武门外大街107号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E9%9D%92%E4%BA%91%E8%83%A1%E5%90%8C23%E5%8F%B7&amp;coordinate=39.895538%2C116.404384&amp;name=%E9%9D%92%E9%9B%B2%E7%86%B9%E7%8E%A5coffee%26Bar&amp;place-id=H2710I3F96EA7121855&amp;_provider=57879"><span>青云熹玥</span><small>东城区 · 青云胡同23号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E4%B8%9C%E5%9F%8E%E5%8C%BA%E9%BC%93%E6%A5%BC%E4%B8%9C%E5%A4%A7%E8%A1%9769%E5%8F%B7&amp;coordinate=39.941009%2C116.405482&amp;name=%E9%9D%99%E6%B0%B4StillWater&amp;place-id=H2710I3F92677D79772&amp;_provider=57879"><span>静水StillWater</span><small>东城区 · 鼓楼东大街69号</small></a></li>
+            <li data-note=""><a target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/place?address=%E4%B8%AD%E5%9B%BD%E5%8C%97%E4%BA%AC%E5%B8%82%E6%B5%B7%E6%B7%80%E5%8C%BA%E4%B8%87%E6%9F%B3%E4%BA%BF%E5%9F%8E%E4%B8%AD%E5%BF%83C1%E5%BA%A71904&amp;coordinate=39.960174%2C116.301571&amp;name=%E9%BA%93%E6%B8%85art%20room&amp;place-id=H2710I3F99BB97E0E8D&amp;_provider=57879"><span>麓清art room</span><small>海淀区 · 万柳亿城中心C1座1904</small></a></li>
+          </ol>
+        </div>
+      </section>
+    </details>
+  </div>
 </main>
 <footer class="site-footer">
 <div class="container footer-inner">
@@ -475,8 +530,12 @@
 </footer>
 <button class="back-to-top" aria-label="回到顶部" hidden>↑</button>
 <script src="scripts/main.js?v=58469e93" defer></script>
-<script src="scripts/coffee.js?v=8c276199" defer></script>
-<script src="scripts/motion.js?v=249f724e" defer></script>
+<script src="scripts/coffee-scenes.js?v=f9676ecd" defer></script>
+<script src="scripts/coffee-sound.js?v=26accd84" defer></script>
+<script src="scripts/coffee-ticket.js?v=1c6e9528" defer></script>
+<script src="scripts/coffee-tools.js?v=7430cbf0" defer></script>
+<script src="scripts/coffee-map.js?v=51fc5fb5" defer></script>
+<script src="scripts/coffee.js?v=04e80ed4" defer></script>
 <script src="scripts/search.js?v=c7748a50" defer></script>
 </body>
 </html>

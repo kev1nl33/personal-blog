@@ -26,7 +26,7 @@
 <tr><td><strong><a href="https://aikevin.dpdns.org/blog.html">文章</a></strong></td><td>按职业转型、AI 与工具、投资、自我认知、家庭与生活、读书笔记浏览；组合分类、标签与关键词筛选，并分享带筛选条件的链接。</td></tr>
 <tr><td><strong><a href="https://aikevin.dpdns.org/weekly.html">札记</a></strong></td><td>每周切片：一件具体的事、这件事让我看见了什么、一个没想透的问题。</td></tr>
 <tr><td><strong><a href="https://aikevin.dpdns.org/visual-design.html">认知武器</a></strong></td><td>从拖延、选择困难、沟通和职业方向等具体问题查找 108 个思考工具；搜索模型或原文标题，展开第一步练习，再阅读完整专题。</td></tr>
-<tr><td><strong><a href="https://aikevin.dpdns.org/coffee.html">咖啡角</a></strong></td><td>在器具、豆子档案、探店记录与冲煮日记之间切换，从最近一杯回看配方与风味记录。</td></tr>
+<tr><td><strong><a href="https://aikevin.dpdns.org/coffee.html">咖啡角</a></strong></td><td>在家里的吧台点一杯浓缩、热美式或冰拿铁，带走一张印着文章摘句的咖啡券。</td></tr>
 <tr><td><strong><a href="https://aikevin.dpdns.org/travel.html">看世界</a></strong></td><td>浏览目的地与实拍游记，沿世界地图与路线查看按地点整理的实拍影像。</td></tr>
 <tr><td><strong><a href="https://aikevin.dpdns.org/gallery.html">回忆录</a></strong></td><td>以互动裁切桌与静态列表双形态呈现 2023—2026 四国旅途影像，支持按心情与关键词翻阅。</td></tr>
 </tbody>
@@ -53,9 +53,9 @@
 
 ### 02 / 把日常积累成档案
 
-咖啡角从最近的冲煮记录展开，把器具和风味放回日常使用的语境。
+转动 P80 的旋钮，听磨豆、萃取和冰块落杯的声音。点「细看器物」能转动两台机器，翻到吧台下方还能看看我收藏的北京咖啡馆。
 
-[![咖啡角的真实界面：器具、豆子、探店与最近冲煮记录](assets/readme/coffee.jpg)](https://aikevin.dpdns.org/coffee.html)
+[![咖啡角的点单界面，银色 P80 和三款饮品的实体感按键](assets/readme/coffee.jpg)](https://aikevin.dpdns.org/coffee.html)
 
 ### 03 / 首页
 
@@ -79,7 +79,8 @@ Cloudflare Pages 从 `codex/public` 自动发布到[正式站](https://aikevin.d
 
 - **公开内容：** HTML、本地数据和搜索索引都是公开站点资料，正文和摘要应按公开资料维护；发布后的文章 URL 保持稳定。
 - **搜索范围：** 导航栏的「搜索」入口（快捷键 `/`）按需加载 `search-index.json`（覆盖公开页面、文章、系列、札记与 108 个认知武器），按标题、关键词、摘要与正文片段排序，全部在浏览器内完成，不请求外部服务；索引未收录咖啡页面。文章列表页另有独立的标题、摘要与标签筛选。没有在线 AI 问答。
-- **图片来源：** 咖啡器具图按页面说明使用产品资料图，不代表作者实拍；旅行照片存放在 R2 桶 `blog-gallery` 并通过 `/media/travel/*` 提供（新加坡实拍保留本地副本）。回忆录数据维护在 `data/memoir.json`。
+- 咖啡角的吧台场景由 AI 生成，器具按外观建模。研磨、萃取、注水和落冰使用实录剪辑，其他音效由浏览器合成。北京探店地图取自我的 Apple 地图收藏，地点筛选在本地完成。详见[素材与许可](assets/coffee-bar/SOURCES.md)。
+- 旅行照片存放在 R2 桶 `blog-gallery` 并通过 `/media/travel/*` 提供（新加坡实拍保留本地副本）。回忆录数据维护在 `data/memoir.json`。
 - **服务边界：** 普通静态服务器可浏览所有公开文章、游记、回忆录与认知武器专题。Cloudflare Pages Functions 仅保留 `/media/**`（R2 旅行图只读代理）与 `/second-brain/**`（私有第二大脑登录门卫）。站点并非多用户内容管理系统。
 - **配置与授权：** 服务端密钥使用环境变量，不写入前端。仓库目前没有项目级 `LICENSE` 文件；文章、照片与第三方素材的使用权限需分别确认。
 
