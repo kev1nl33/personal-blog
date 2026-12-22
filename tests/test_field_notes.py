@@ -51,6 +51,29 @@ class FieldNotesTest(unittest.TestCase):
         self.assertIn(excerpt.get_text(strip=True), origin.select_one('.article-content').get_text())
         self.assertIsNotNone(origin.select_one('script[src^="scripts/toc.js"]'))
 
+    def test_home_question_points_to_the_latest_weekly_once(self):
+        latest = parse('weekly.html').select_one('ol.series-list a.series-item')
+        links = self.home.select(f'main a[href="{latest["href"]}"]')
+        self.assertEqual(len(links), 1)
+        self.assertEqual(links[0], self.home.select_one('#start-here .thought-issue'))
+        issue = latest.select_one('.series-number').get_text(strip=True)
+        self.assertIn(issue, self.home.select_one('.thought .coordinate').get_text())
+        self.assertTrue(links[0].select_one('.thought-copy').get_text(strip=True))
+
+    def test_lead_and_picks_keep_full_titles_and_reading_times(self):
+        archive = parse('blog.html')
+        lead = self.home.select_one('#start-here article.lead-story')
+        picks = self.home.select('#start-here .issue-picks article')
+        self.assertEqual([lead, *picks], self.home.select('#start-here article'))
+        for card in [lead, *picks]:
+            link = card.select_one('h2 a')
+            with self.subTest(page=link['href']):
+                original = archive.select_one(f'#blogGrid h2 a[href="{link["href"]}"]')
+                self.assertEqual(link.get_text(strip=True), original.get_text(strip=True))
+                duration = original.find_parent('article').select_one('.story-foot span').get_text()
+                self.assertIn(duration.removesuffix('阅读'), card.select_one('.story-meta').get_text())
+                self.assertTrue(card.select_one('img')['alt'].strip())
+
     def test_images_and_versioned_title_font_are_local(self):
         for name in ('cover', 'night'):
             for width in (750, 1440):

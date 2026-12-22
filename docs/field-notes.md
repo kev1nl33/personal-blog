@@ -20,7 +20,7 @@
 
 | 位置 | 读者想做什么 | 版式与交互 |
 | --- | --- | --- |
-| 首页 | 快速认识作者，找到第一篇 | 首屏右侧采用 3∶2 图版。四篇精选各配一幅版画，随后是系列、最近更新、生活切片和作者入口 |
+| 首页 | 快速认识作者，找到第一篇 | 封面下放本周札记的问题。宽屏左侧是封面故事和最近更新，右侧是三篇选读和系列阅读。手机上依次读封面故事、选读、最近更新和系列，最后是生活切片和作者入口 |
 | 文章档案 | 找一篇记得关键词的文章 | 宽屏左侧筛选，右侧按年排列。手机将分类放在列表上方，标签可收起。搜索、类型、分类与标签可以组合，筛选结果可分享。紧凑列表隐藏摘要 |
 | 中文正文 | 安静读完一篇长文 | 目录宽屏吸附在右侧，窄屏折叠在标题下。进度条以正文最后一段为终点。专注模式收起刊头和目录，可用 Esc、标题旁或文末入口退出 |
 | 系列与札记 | 连续读，或从最近一期开始 | 左侧像书的扉页，右侧保留篇目顺序。体验券单独列出投入与结果。札记按期号倒序，配当期已有插图 |
@@ -38,7 +38,7 @@
 
 ## 内容与维护
 
-1. 在 [首页](../index.html) 编辑各封面的引言和入口。每个按钮的 `aria-controls`、图版 `id`、文案的 `data-cover-for` 互相对应。书摘及链接要与原文章一致。精选手工维护，最近四篇通过现有同步脚本生成。
+1. 在 [首页](../index.html) 编辑各封面的引言和入口。每个按钮的 `aria-controls`、图版 `id`、文案的 `data-cover-for` 互相对应。书摘及链接要与原文章一致。更新[札记目录](../weekly.html)时，同步修改 `.thought` 的期号、问题短句和单篇链接。手工维护 `#start-here` 的一篇封面故事和三篇选读，保留完整标题。运行 `python3 update_reading_links.py` 同步最近四篇。
 2. 站点直接维护 HTML。文章、札记、系列、游记和地图继续沿用原有网址。专题、回忆录互动和咖啡详情保留独立结构。共享页面的 CSS、JS 版本由 `scripts/sync_chrome.py` 更新，咖啡页及 `name-explain.html` 仍独立维护资源版本。
 3. 插画位于 [assets/field-notes](../assets/field-notes/)，封面有 750px、1440px 两种宽度。旅行页继续使用现有 WebP 与原始 JPG 回退，实拍照片和验收截图不放进插画目录。
 4. [标题字库](../assets/fonts/field-serif-sc.woff2) 使用 [Noto Serif SC 的 SIL 开放字体许可证](https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/OFL.txt)，仓库附带[许可文本](../assets/fonts/noto-serif-sc-LICENSE.txt)。遇到新字会回退到系统宋体。需要统一新标题时，从 [Google Fonts 的 Noto Serif SC 目录](https://github.com/google/fonts/tree/main/ofl/notoserifsc) 取得可变字体，用安装了 Beautiful Soup、FontTools 和 Brotli 的本地环境运行下列可选命令。脚本会同步更新首页预加载链接和 CSS 中的字体版本。
