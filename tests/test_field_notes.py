@@ -91,6 +91,25 @@ class FieldNotesTest(unittest.TestCase):
         self.assertTrue(preload.has_attr('crossorigin'))
         self.assertTrue((font_path.parent / 'noto-serif-sc-LICENSE.txt').is_file())
 
+    def test_author_illustrations_have_matching_day_and_night_editions(self):
+        for page, selector, target in [
+            (self.home, '.author-print', 'about.html'),
+            (parse('about.html'), '.about-print', 'cycling-weight-loss-journey.html'),
+        ]:
+            with self.subTest(illustration=selector):
+                link = page.select_one(selector)
+                self.assertEqual(link['href'], target)
+                day = link.select_one('img.bicycle-day')
+                night = link.select_one('img.bicycle-night')
+                self.assertTrue(day['alt'].strip())
+                for attr in ('alt', 'width', 'height'):
+                    self.assertEqual(day[attr], night[attr])
+                self.assertNotEqual(urlsplit(day['src']).path, urlsplit(night['src']).path)
+                for image in (day, night):
+                    source = urlsplit(image['src'])
+                    digest = hashlib.sha256((ROOT / source.path).read_bytes()).hexdigest()[:8]
+                    self.assertEqual(source.query, f'v={digest}')
+
     def test_journal_routes_and_full_resolution_fallbacks(self):
         for trip in parse('travel.html').select('#travel-trips > a[data-country]'):
             with self.subTest(page=trip['href']):

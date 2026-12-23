@@ -1,0 +1,8 @@
+/* 首页和关于页的小布分日、夜两版，保留车身原色。隐藏的一版由原生懒加载延后请求。 */
+.bicycle-day {
+  display:block; mix-blend-mode:multiply; filter:contrast(1.05);
+}
+.bicycle-night, [data-theme="dark"] .bicycle-day { display:none }
+:root[data-theme="dark"] .bicycle-night {
+  display:block; mix-blend-mode:screen; filter:contrast(1.05);
+}
