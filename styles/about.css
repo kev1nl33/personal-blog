@@ -1,57 +1,216 @@
-/* 作者页是人物小传。用一辆可以点开的自行车带出日常。 */
-.about-page em { font-weight:400; letter-spacing:-.04em }
-.about-page .page-header > p:not(.coordinate) { color:var(--ink-muted) }
-.about-page .section-heading h2, .contact-strip h2 { margin-top:12px }
+/* 只为本页标题补齐 6 个字，使用与全站相同的思源宋体和字重。 */
+@font-face {
+  font-family:'Field Serif SC';
+  font-weight:900;
+  font-display:swap;
+  src:url('../assets/fonts/field-serif-about.woff2?v=850a9380') format('woff2');
+  unicode-range:U+4EB2,U+5269,U+54EA,U+62FF,U+6CA1,U+7236;
+}
+
+/* 自我介绍 */
 .about-intro {
-  padding-top:10px;
-  display:grid; align-items:center; gap:34px;
+  display:grid;
+  grid-template-areas:"hello" "bike" "letter";
+  gap:18px;
+  padding-block:clamp(35px,5vw,78px) var(--section-space);
 }
-.about-intro h2, .contact-strip h2 {
-  font:900 clamp(25px,2.4vw,34px)/1.5 var(--font-display);
-  letter-spacing:-.04em; margin-bottom:22px; text-wrap:balance;
+.greeting { grid-area:hello }
+.greeting .coordinate { font:600 13px/1.6 var(--font-sans) }
+.about-intro h1 {
+  font-size:clamp(28px,10vw,55px);
+  margin:14px 0 0 -.035em;
+  line-height:1.2;
 }
-.about-intro p {
+.greeting em {
+  display:inline-block;
+  font:italic 500 1.13em/1 Georgia,serif;
+  letter-spacing:-.055em;
+  position:relative;
+}
+.greeting i {
+  display:inline-block; width:.2em; height:.2em; vertical-align:.02em;
+  margin-left:.12em; overflow:hidden; border-radius:50%;
+  background:var(--brand-accent); color:transparent;
+}
+.greeting em::after, .question-sheet span::after {
+  content:""; position:absolute; left:0; right:-.06em; bottom:-.15em; height:.15em;
+  background:var(--brand-accent);
+  mask:url('../assets/field-notes/stroke.svg') center / 100% 100% no-repeat;
+}
+.about-letter, .contact-strip p {
+  color:var(--body);
   max-width:var(--reading-measure);
   font:17px/var(--reading-leading) var(--font-serif);
-  color:var(--body);
+  text-wrap:pretty;
 }
-.about-intro p + p { margin-top:var(--reading-paragraph) }
-.about-print { display:block; min-width:0; width:min(94%,420px); justify-self:center }
-.about-print span { display:block; text-align:center; font-size:13px; color:var(--meta); padding-top:16px }
-.about-print:hover span { color:var(--text-accent) }
-.about-print img { transition:translate .35s var(--ease-out) }
-.about-print:hover img { translate:8px 0 }
-.milestones { display:grid; padding-top:0 }
-.life-timeline { padding:0; list-style:none; border-top:1px solid var(--ink) }
-.life-timeline li { display:grid; gap:12px; border-bottom:1px solid var(--divider-soft); padding-block:26px }
-.life-timeline time { font:600 16px/1.6 var(--font-mono); color:var(--text-accent) }
-.life-timeline h3, .topic-link h3 { font-size:20px; line-height:1.6; margin-bottom:8px }
-.life-timeline p, .topic-link p, .contact-prompts {
-  color:var(--ink-muted); max-width:var(--reading-measure); line-height:var(--reading-leading); font-size:16px;
+.about-letter { grid-area:letter }
+.about-letter a { text-decoration:underline; text-underline-offset:.2em; text-decoration-thickness:1px }
+.about-letter a:hover { color:var(--text-accent) }
+.about-page:not(.now-page) main .ink-print { filter:contrast(1.05) }
+:root[data-theme="dark"] .about-page:not(.now-page) main .ink-print { filter:contrast(1.05) invert(1) hue-rotate(180deg) }
+.about-letter p + p, .contact-strip p + p { margin-top:.8em }
+.about-letter strong { font:900 1.12em/1.55 var(--font-display); letter-spacing:-.025em; color:var(--ink) }
+.about-print {
+  grid-area:bike; display:block; justify-self:center; align-self:center;
+  width:min(81%,365px); color:var(--meta); text-align:center;
+  font-size:13px; line-height:1.6;
 }
-.life-timeline .text-link { margin-top:6px }
+.about-print img { width:100%; margin-bottom:6px; transition:translate .4s var(--ease-out) }
+.about-print:is(:hover,:focus-visible) { color:var(--text-accent) }
+.about-print:is(:hover,:focus-visible) img { translate:7px 0 }
+@media (min-width:600px) and (max-width:849px) {
+  .about-intro { max-width:665px; gap:28px }
+}
+@media (min-width:850px) {
+  .about-intro {
+    grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+    grid-template-areas:"hello bike" "letter bike";
+    gap:clamp(24px,2.4vw,34px) 5%;
+  }
+  .about-intro h1 { font-size:clamp(40px,5.05vw,68px) }
+  .about-letter, .contact-strip p { font-size:clamp(17px,1.38vw,19px) }
+  .about-print { width:100% }
+  .about-print img { margin-bottom:16px }
+}
+
+.about-page .section-heading h2, .contact-strip h2 {
+  font:900 clamp(25px,2.6vw,36px)/1.45 var(--font-display);
+  letter-spacing:-.045em; text-wrap:balance;
+}
+.about-page .section-heading h2::before {
+  content:""; display:inline-block; width:.57em; height:.57em;
+  margin-right:.48em; vertical-align:.09em;
+  mask:url('../assets/field-notes/star.svg') center / contain no-repeat;
+  background:var(--brand-accent);
+}
+
+/* 六条短笺，整行可以进入原文。 */
+.fact-list {
+  display:grid; gap:0 5%; padding:0; list-style:none; counter-reset:fact;
+}
+.fact-list li { counter-increment:fact; border-top:1px solid var(--divider-soft) }
+.fact-list li:first-child { border-color:var(--ink) }
+.fact-list a {
+  display:flex; align-items:baseline; gap:clamp(12px,1.45vw,22px);
+  height:100%; padding-block:clamp(16px,1.75vw,27px);
+}
+.fact-list a::before {
+  content:counter(fact,decimal-leading-zero); color:var(--text-accent);
+  font:500 14px/1.4 var(--font-mono);
+}
+.fact-list p { flex:1; font:16px/var(--reading-leading) var(--font-sans); color:var(--ink-muted); text-wrap:pretty }
+.fact-list strong { color:var(--ink); font-weight:600 }
+.fact-list a::after, .topic-link h3::after {
+  content:"↗"; color:var(--meta); transition:translate .2s;
+  font:normal 18px/1 var(--font-sans);
+}
+.fact-list a:is(:hover,:focus-visible) :is(p,strong),
+.topic-link:is(:hover,:focus-visible) h3 { color:var(--text-accent) }
+.fact-list a:is(:hover,:focus-visible)::after, .topic-link:is(:hover,:focus-visible) h3::after {
+  color:var(--text-accent); translate:2px -2px;
+}
+@media (min-width:800px) {
+  .fact-list { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .fact-list li:nth-child(2) { border-color:var(--ink) }
+  .fact-list p { font-size:clamp(16px,1.25vw,18px) }
+}
+
+/* 年份相同的两个节点各占一格。 */
+.milestones { padding-top:clamp(30px,3.8vw,64px) }
+.life-timeline { list-style:none; padding:0; margin-left:5px }
+.life-timeline li { position:relative; padding:0 0 24px 28px }
+.life-timeline li:last-child { padding-bottom:0 }
+.life-timeline li:not(:last-child)::before {
+  content:""; position:absolute; left:0; top:13px; height:100%; width:1px; background:var(--hairline);
+}
+.life-timeline time, .present {
+  display:block; color:var(--text-accent); font:600 17px/26px var(--font-mono);
+}
+.life-timeline li::after {
+  content:""; position:absolute; left:-4px; top:9px; width:9px; height:9px;
+  background:var(--brand-accent); border-radius:50%;
+}
+.life-timeline li:last-child::after { outline:1px solid var(--brand-accent); outline-offset:4px }
+.life-timeline h3 { font-size:19px; line-height:1.5; margin-block:6px }
+.life-timeline .moment, .topic-link p {
+  display:block; max-width:var(--reading-measure); color:var(--ink-muted);
+  font-size:15px; line-height:var(--reading-leading); text-wrap:pretty;
+}
+.life-timeline .text-link { font-size:14px; width:fit-content }
+@media (min-width:940px) {
+  .life-timeline { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); margin-left:0 }
+  .life-timeline li { padding:0 clamp(18px,2.2vw,36px) 0 0; display:flex; flex-direction:column }
+  .life-timeline li:last-child { padding-right:0 }
+  .life-timeline li:not(:last-child)::before { width:100%; height:1px; top:47px }
+  .life-timeline li::after { left:0; top:43px }
+  .life-timeline h3 { margin-block:41px 10px; font-size:clamp(18px,1.5vw,21px) }
+  .life-timeline .moment { flex:1; margin-bottom:11px }
+}
+
+/* 同一张 3 × 2 版画，按格取景。 */
 .topics-section { background:var(--topic-band) }
-.topic-grid { display:grid; gap:26px }
-.topic-link { display:block; border-top:1px solid var(--ink); padding-top:18px; position:relative }
-.topic-link p { font-size:15px }
-.topic-link span { position:absolute; top:13px; right:0; font-size:20px }
-.topic-link:hover { color:var(--text-accent); border-color:var(--brand-accent) }
-.contact-prompts { padding-left:1.15em; margin-bottom:20px }
-.contact-prompts li { margin-bottom:.5em }
-.contact-prompts li::marker { color:var(--text-accent) }
-.contact-strip .btn { margin-top:28px }
-.contact-strip .copy-email-btn { margin:8px 0 }
-@media (min-width:541px) {
-  .life-timeline li { grid-template-columns:120px 1fr }
-  .topic-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .contact-strip .copy-email-btn { margin:0 0 0 18px }
+.topic-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 20px }
+.topic-link { display:block; text-align:center }
+.topic-link .ink-print {
+  width:min(94%,170px); aspect-ratio:1; margin:auto;
+  background-image:url('../assets/field-notes/kevin-objects.webp?v=bef5b238');
+  background-size:300% 200%; background-repeat:no-repeat;
+  transition:translate .3s var(--ease-out),rotate .3s var(--ease-out);
 }
-@media (min-width:901px) {
-  .about-intro { grid-template-columns:4fr 6fr; gap:clamp(48px,7vw,104px); padding-bottom:100px }
-  .about-intro p { font-size:18px }
-  .milestones { grid-template-columns:1fr 2fr; gap:40px }
-  .milestones .section-heading { align-self:start; padding-top:12px }
-  .topic-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.object-coffee { background-position:0 0 }
+.object-keyboard { background-position:50% 0 }
+.object-chart { background-position:100% 0 }
+.object-books { background-position:0 100% }
+.object-camera { background-position:50% 100% }
+.object-rabbit { background-position:100% 100% }
+.topic-link:is(:hover,:focus-visible) .ink-print { translate:0 -4px; rotate:-3deg }
+.topic-link h3 { margin:6px 0 7px; font:900 clamp(18px,1.7vw,24px)/1.45 var(--font-display) }
+.topic-link h3::after { display:inline-block; font-size:.75em; margin-left:.4em; vertical-align:.1em }
+.topic-link p { margin:auto; max-width:16em; text-wrap:balance; font-size:14px }
+@media (min-width:700px) {
+  .topic-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(32px,3.5vw,56px) 4% }
+  .topic-link p { font-size:15px }
+  .topic-link .ink-print { width:clamp(136px,13vw,183px) }
+}
+
+/* 随手记，横线随每道问题的行数自然延伸。 */
+.open-questions { display:grid; gap:24px; padding-block:clamp(52px,7vw,100px) }
+.open-questions .section-heading { margin:0 }
+.open-questions .ink-print { display:none }
+.question-sheet {
+  --line-height:2.4em;
+  --margin:clamp(24px,4vw,64px);
+  list-style:none; padding:1.6em 1.2em 2.5em var(--margin);
+  background:linear-gradient(90deg,transparent calc(var(--margin) - 13px),var(--divider-soft) 0 calc(var(--margin) - 12px),transparent 0),var(--surface);
+  border:1px solid var(--divider-soft);
+  box-shadow:2px 4px 0 var(--surface-muted),4px 8px 22px #1919150c;
+  font:clamp(16px,1.7vw,22px)/var(--line-height) 'Kaiti SC',STKaiti,KaiTi,var(--font-serif);
+  rotate:-.8deg;
+}
+.question-sheet li { border-bottom:1px solid var(--row-line); text-wrap:balance }
+.question-sheet span { white-space:nowrap; position:relative }
+.question-sheet span::after { height:.22em; bottom:-.17em }
+.contact-strip { display:grid; padding-bottom:var(--section-space); gap:24px }
+.contact-strip h2 { margin-bottom:18px }
+.contact-strip p { max-width:32em }
+.contact-strip img { width:min(52%,220px); justify-self:end }
+.reply-line, .contact-strip nav { display:flex; align-items:center; flex-wrap:wrap; gap:6px 18px }
+.reply-line { margin-top:12px }
+.contact-strip .copy-email-btn { margin:0 }
+.contact-strip nav { gap:24px; margin-top:12px }
+.contact-strip nav a { display:flex; align-items:center; min-height:44px; font-size:14px; font-weight:600 }
+.contact-strip nav a:hover { color:var(--text-accent) }
+@media (min-width:880px) {
+  .open-questions { grid-template-columns:38fr 62fr; align-items:center; gap:4% }
+  .open-questions .section-heading { display:block; align-self:center }
+  .open-questions .ink-print { display:block; width:47%; margin:35px auto 0 }
+  .contact-strip { grid-template-columns:3fr 2fr; align-items:center }
+  .contact-strip img { width:min(72%,300px); justify-self:center }
+}
+@media (max-width:370px) {
+  .topic-link h3 { font-size:16px }
+  .topic-grid { column-gap:13px }
+  .about-page .section-heading h2 { font-size:23px }
 }
 
 /* 近况的时间戳和三条来信式段落直接取自 now.html。 */
