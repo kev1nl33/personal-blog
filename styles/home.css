@@ -25,7 +25,7 @@
   white-space:nowrap;
 }
 .hero-text h1 span { position:relative }
-.hero-text h1 span::after, .author-letter em::after {
+.hero-text h1 span::after, .hero-description a::after, .author-letter em::after {
   content:""; position:absolute;
   left:.02em; right:-.05em; bottom:-.045em; height:.16em;
   background:var(--brand-accent);
@@ -45,8 +45,12 @@
   color:var(--ink-muted);
   text-wrap:pretty;
 }
-.hero-description a { font-weight:700; color:var(--ink) }
-.hero-description a:hover { text-decoration:underline; text-underline-offset:4px }
+.hero-description a, .author-letter em {
+  display:inline-block; position:relative;
+  color:var(--ink); font:italic 500 1.42em/1 Georgia,serif; letter-spacing:-.055em;
+}
+.hero-description a::after, .author-letter em::after { left:0; right:-.06em; bottom:-.15em; height:.15em }
+.hero-description a:is(:hover,:focus-visible) { color:var(--text-accent) }
 .hero-actions { display:flex; align-items:center; gap:clamp(18px,2.4vw,38px); margin-top:24px }
 .hero-actions svg, .cover-tabs svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round }
 .hero-actions .btn { gap:26px }
@@ -114,10 +118,6 @@
   .home-hero { padding-block:30px 20px }
   .hero-text h1 { margin-block:18px 22px; font-size:clamp(46px,5.6vw,72px) }
   .hero-actions { margin-top:24px }
-}
-@media (max-width:379px) {
-  .hero-description br { display:none }
-  .hero-description { text-wrap:pretty }
 }
 
 /* 摄影手记与书房。图像取自主站游记，书摘链接回原文章。 */
@@ -364,11 +364,6 @@
 }
 .author-letter p + p { margin-top:.8em }
 .author-letter p span { display:inline-block; text-wrap:balance }
-.author-letter em {
-  display:inline-block; position:relative;
-  color:var(--ink); font:italic 500 1.42em/1 Georgia,serif; letter-spacing:-.055em;
-}
-.author-letter em::after { left:0; right:-.06em; bottom:-.15em; height:.15em }
 .author-links { display:flex; flex-wrap:wrap; gap:0 clamp(18px,2.4vw,36px); margin-top:1em }
 .author-links a:last-child { text-decoration:none }
 .author-links a:last-child:not(:hover) { color:var(--ink-muted) }
