@@ -1,5 +1,18 @@
 /* 北京街区示意。线条由本地 OpenStreetMap 路网简化而来，来源见 assets/coffee-bar/SOURCES.md。
    原点是东经 116.4、北纬 39.92，平面上每格约 10 米。标记只取自收藏链接。 */
+const lightPalette = {
+  land: '#eae3d5', parks: '#cbd1b6', water: '#a7c5c7',
+  lanes: '#faf7ed', streets: '#fffaf2', roads: '#fffbf2', ringEdge: '#c3b397', rings: '#fff9ea',
+  halo: '#f7f3e8df', district: '#594c3f', label: '#746857',
+  pin: '#ae3c14', cluster: '#392719', contrast: '#fffaf1', picked: '#ee490f', highlight: '#bb330d'
+};
+const darkPalette = {
+  land: '#24241f', parks: '#304235', water: '#31505c',
+  lanes: '#353530', streets: '#41413a', roads: '#535249', ringEdge: '#373429', rings: '#796c54',
+  halo: '#1c1c19eb', district: '#ecebe4', label: '#c9c5b9',
+  pin: '#ffad72', cluster: '#f1d8af', contrast: '#201b15', picked: '#ff763d', highlight: '#ffd5ac'
+};
+
 export function createMap(panel, drawing, choose, writeCard) {
   const canvas = panel.querySelector('#streets');
   const ctx = canvas.getContext('2d');
@@ -52,7 +65,7 @@ export function createMap(panel, drawing, choose, writeCard) {
     return visible;
   }
 
-  function streets() {
+  function streets(colors) {
     ctx.save();
     ctx.translate(width / 2, height / 2);
     ctx.scale(camera.k, camera.k);
@@ -68,17 +81,17 @@ export function createMap(panel, drawing, choose, writeCard) {
       ctx.stroke(paths[name]);
     }
     const k = clamp(Math.sqrt(camera.k * 4), .6, 2.65);
-    fill('parks', '#cbd1b6');
-    fill('water', '#a7c5c7');
-    stroke('rivers', '#a7c5c7', 1.45 * k);
-    if (camera.k > .43) stroke('lanes', '#faf7ed', .82 * k);
-    if (camera.k > .105) stroke('streets', '#fffaf2', .97 * k);
-    stroke('roads', '#fffbf2', 1.85 * k);
-    stroke('rings', '#c3b397', 3.55 * k);
-    stroke('rings', '#fff9ea', 2.1 * k);
+    fill('parks', colors.parks);
+    fill('water', colors.water);
+    stroke('rivers', colors.water, 1.45 * k);
+    if (camera.k > .43) stroke('lanes', colors.lanes, .82 * k);
+    if (camera.k > .105) stroke('streets', colors.streets, .97 * k);
+    stroke('roads', colors.roads, 1.85 * k);
+    stroke('rings', colors.ringEdge, 3.55 * k);
+    stroke('rings', colors.rings, 2.1 * k);
     ctx.restore();
   }
-  function labels() {
+  function labels(colors) {
     const used = groups.map(g => [g.x, g.y, g.items.length > 1 ? 17 : 10]);
     for (const [name, [x, y]] of Object.entries(drawing.labels)) {
       const major = name.endsWith('区') && name !== '798艺术区';
@@ -90,32 +103,32 @@ export function createMap(panel, drawing, choose, writeCard) {
       if (used.some(([u, v, r]) => Math.abs(sx - u) < half + r && Math.abs(sy - v) < 21)) continue;
       used.push([sx, sy, half]);
       ctx.font = (major ? '650 ' : '500 ') + size + 'px system-ui, sans-serif';
-      ctx.strokeStyle = '#f7f3e8df';
+      ctx.strokeStyle = colors.halo;
       ctx.lineWidth = 3;
       ctx.strokeText(name, sx, sy);
-      ctx.fillStyle = major ? '#594c3f' : '#746857';
+      ctx.fillStyle = major ? colors.district : colors.label;
       ctx.fillText(name, sx, sy);
     }
   }
-  function marker({ x, y, items, picked }) {
+  function marker({ x, y, items, picked }, colors) {
     const n = items.length;
     const r = picked ? 10 : n === 1 ? 6 : n > 9 ? 16 : 13;
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fillStyle = picked ? '#ee490f' : n > 1 ? '#392719' : '#ae3c14';
+    ctx.fillStyle = picked ? colors.picked : n > 1 ? colors.cluster : colors.pin;
     ctx.fill();
     ctx.lineWidth = picked ? 3 : 1.65;
-    ctx.strokeStyle = '#fffaf1';
+    ctx.strokeStyle = colors.contrast;
     ctx.stroke();
     if (n > 1) {
-      ctx.fillStyle = '#fffaf1';
+      ctx.fillStyle = colors.contrast;
       ctx.font = 'bold 12px Menlo, monospace';
       ctx.fillText(String(n), x, y + .6);
     }
     if (picked) {
       ctx.beginPath();
       ctx.arc(x, y, 15, 0, Math.PI * 2);
-      ctx.strokeStyle = '#bb330d';
+      ctx.strokeStyle = colors.highlight;
       ctx.lineWidth = 1.5;
       ctx.stroke();
     }
@@ -158,23 +171,29 @@ export function createMap(panel, drawing, choose, writeCard) {
     preview.style.left = clamp(x - w / 2, 8, right - w - 8) + 'px';
     preview.style.top = clamp(below ? y + 22 : y - h - 22, 8, height - h - 25) + 'px';
   }
-  function paint() {
-    hidePreview();
+  function drawMap() {
+    if (!camera) return;
+    const colors = document.documentElement.dataset.theme === 'dark' ? darkPalette : lightPalette;
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    ctx.fillStyle = '#eae3d5';
+    ctx.fillStyle = colors.land;
     ctx.fillRect(0, 0, width, height);
-    streets();
-    groups = clusters();
+    streets(colors);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
-    labels();
-    groups.forEach(marker);
+    labels(colors);
+    groups.forEach(group => marker(group, colors));
+  }
+  function paint() {
+    hidePreview();
+    groups = clusters();
+    drawMap();
     plus.disabled = camera.k >= maximum;
     minus.disabled = camera.k <= minimum;
     area.textContent = region === 'city' ? '看全图' : '回城区';
   }
-  // 只在操作和短暂的镜头过渡中重绘。
+  // 换肤只重绘画布，保持当前镜头、选中的店和悬浮预览。
+  window.addEventListener('themechange', drawMap);
   let frame;
   function move(to, animate = false) {
     cancelAnimationFrame(frame);

@@ -9,9 +9,11 @@
 html:has(.coffee-page) { scroll-padding-top:0; }
 .coffee-page :is(section, article, aside)[id] { scroll-margin-top: 76px; }
 /* 既有详情页的视觉衔接，正文保持原样。 */
-body:has(section.hero-pattern) { background: var(--brand-white); }
-body:has(section.hero-pattern) > nav { background: var(--brand-white); border-bottom: 1px solid var(--brand-black); }
-body:has(section.hero-pattern) a[href="coffee.html#equipment"] { min-height: 44px; }
+.coffee-detail > nav { background: var(--paper); border-bottom: 1px solid var(--ink); }
+.coffee-detail > nav a { margin-right: auto; }
+.coffee-detail > nav .theme-toggle { margin-left: 8px; }
+.coffee-detail > nav .theme-toggle:hover { color: var(--text-accent); }
+.coffee-detail a[href="coffee.html#equipment"] { min-height: 44px; }
 .coffee-detail-photo { display: block; object-fit: contain; }
 section.hero-pattern { background-image: none; }
 section.hero-pattern { background: var(--coffee-paper); padding-top: 108px; padding-bottom: 76px; border-bottom: 1px solid var(--brand-black); }
@@ -21,6 +23,37 @@ section.hero-pattern .blur-3xl { display: none; }
 .coffee-product-source { display: block; text-align: right; margin-top: 8px; font: 11px/1.8 var(--font-mono); color: var(--coffee-medium); }
 .coffee-product-source a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 540px) { section.hero-pattern { padding-top: 100px; padding-bottom: 48px; } section.hero-pattern h1 { font-size: 38px; } }
+
+/* 仅在器具详情内映射旧版工具类的固定色，保留各款器具的识别色。 */
+:root[data-theme="dark"] .coffee-detail {
+  --coffee-paper: #231f1b;
+  --coffee-dark: #f1dfca;
+  --coffee-medium: #dbb995;
+  --coffee-foam: #302720;
+  color: var(--ink);
+}
+:root[data-theme="dark"] .coffee-detail :is(.bg-white,.bg-gray-50) { background: var(--surface); }
+:root[data-theme="dark"] .coffee-detail :is(.bg-gray-100,.bg-white .bg-gray-50) { background: var(--surface-muted); }
+:root[data-theme="dark"] .coffee-detail .bg-gray-900 { background: var(--topic-band); }
+:root[data-theme="dark"] .coffee-detail .bg-coffee-foam { background: var(--coffee-paper); }
+:root[data-theme="dark"] .coffee-detail :is(.bg-coffee-cream,.from-coffee-foam) { background: var(--coffee-foam); }
+:root[data-theme="dark"] .coffee-detail :is(.border-gray-200,.border-gray-700,.grinder-numbers,.grinder-specs div) { border-color: var(--divider-soft); }
+:root[data-theme="dark"] .coffee-detail :is(.border-coffee-dark,.border-brand-black,.border-gray-400) { border-color: var(--hairline); }
+:root[data-theme="dark"] .coffee-detail :is(h3.text-gray-900,.bg-gray-900.text-white) { color: var(--ink); }
+:root[data-theme="dark"] .coffee-detail :is(.text-gray-600,.text-gray-700,.grinder-parts p) { color: var(--body); }
+:root[data-theme="dark"] .coffee-detail :is(.text-gray-400,.text-gray-500,.grinder-numbers dt,.grinder-numbers small,.grinder-specs dt) { color: var(--ink-muted); }
+:root[data-theme="dark"] .coffee-detail .text-coffee-dark { color: var(--coffee-dark); }
+:root[data-theme="dark"] .coffee-detail .text-coffee-medium,
+:root[data-theme="dark"] .coffee-detail .drop-cap::first-letter { color: var(--coffee-medium); }
+:root[data-theme="dark"] .coffee-detail .text-emerald-600 { color: var(--brand-green); }
+:root[data-theme="dark"] .coffee-detail .text-emerald-600.opacity-20 { opacity: .7; }
+:root[data-theme="dark"] .coffee-detail .text-brand-accent { color: var(--text-accent); }
+:root[data-theme="dark"] .coffee-detail :is(.bg-brand-black,.bg-brand-accent,.bg-emerald-600,.bg-coffee-dark) { color: var(--on-ink); }
+:root[data-theme="dark"] .coffee-detail .bg-emerald-600 { background: var(--brand-green); }
+:root[data-theme="dark"] .coffee-detail .bg-coffee-dark { background: var(--coffee-medium); }
+:root[data-theme="dark"] .coffee-detail a.text-white:hover { background: var(--ink-muted); }
+:root[data-theme="dark"] .coffee-detail a.bg-white:hover { background: var(--hover-wash); border-color: var(--brand-green); color: var(--brand-green); }
+:root[data-theme="dark"] .coffee-detail img { filter: brightness(.8); }
 
 /* 手记仅列家中两台机器，图片和 360° 角标是同一个入口。 */
 .coffee-section { padding-bottom: 40px; }
@@ -106,6 +139,38 @@ section.hero-pattern .blur-3xl { display: none; }
 #place-link:hover strong { text-decoration:underline; }
 .map-data { position:absolute; bottom:0; right:0; padding:3px 7px; color:#544534; font:11px/1.4 var(--font-sans); background:#fffaf1df; }
 .map-data:hover { text-decoration:underline; }
+
+/* 吧台手记。底图由 coffee-streets.js 在主题变化时重绘。 */
+:root[data-theme="dark"] .gear-card { background:var(--surface); border-color:var(--divider-soft); }
+:root[data-theme="dark"] .gear-image { background:var(--surface-muted); }
+:root[data-theme="dark"] .gear-image img { background:#e8e0d4; filter:brightness(.76); }
+:root[data-theme="dark"] .gear-image:has(img[hidden]) button { color:var(--ink); }
+:root[data-theme="dark"] :is(.gear-copy p,.equipment-photo-fallback,.map-intro p),
+:root[data-theme="dark"] :is(#cafe-count,#places small) { color:var(--ink-muted); }
+:root[data-theme="dark"] .gear-copy .coffee-kicker { color:#dbb995; }
+:root[data-theme="dark"] .cafe-controls input { background:var(--surface); border-color:var(--hairline); }
+:root[data-theme="dark"] .cafe-controls input::placeholder { color:var(--meta); }
+:root[data-theme="dark"] .cafe-controls button { color:var(--ink); border-color:var(--hairline); }
+:root[data-theme="dark"] .cafe-controls button:hover { background:var(--hover-wash); color:var(--text-accent); }
+:root[data-theme="dark"] :is(.cafe-index select,#places span,.map-zoom button) { color:var(--ink); }
+:root[data-theme="dark"] #places { scrollbar-color:var(--hairline) transparent; }
+:root[data-theme="dark"] #places li { border-color:var(--row-line); }
+:root[data-theme="dark"] #places li:hover { background:var(--hover-wash); }
+:root[data-theme="dark"] #places li[data-picked] { background:#39271e; box-shadow:inset 3px 0 var(--accent); }
+:root[data-theme="dark"] #places li[data-picked] span,
+:root[data-theme="dark"] #places a::after, :root[data-theme="dark"] #place-link::after { color:var(--text-accent); }
+:root[data-theme="dark"] #places button + a:hover { background:#513021; }
+:root[data-theme="dark"] #cafe-map { background:#24241f; border-color:var(--hairline); }
+:root[data-theme="dark"] #cafe-map:has(#map-preview:not([hidden]))::after { border-color:#ffad72; }
+:root[data-theme="dark"] .map-zoom { background:var(--paper); box-shadow:0 2px 9px #0006; }
+:root[data-theme="dark"] .map-zoom button+button { border-color:var(--divider-soft); }
+:root[data-theme="dark"] .map-zoom button:hover { background:var(--hover-wash); }
+:root[data-theme="dark"] :is(#map-preview,#place-link) {
+  background:var(--paper); color:var(--ink); border-color:var(--accent); box-shadow:0 2px 12px #0007;
+}
+:root[data-theme="dark"] :is(#map-preview,#place-link) span { color:var(--ink-muted); }
+:root[data-theme="dark"] :is(#places,#map-preview,#place-link) .cafe-note { color:var(--body); }
+:root[data-theme="dark"] .map-data { background:var(--paper); color:var(--ink-muted); }
 @media (min-width:845px) {
   .cafe-directory:has(#cafe-map:not([hidden])) { grid-template-columns:minmax(0,1fr) minmax(337px,36%); column-gap:clamp(18px,2.3vw,36px); }
   #cafe-map { grid-column:1; grid-row:1 / 4; height:100%; }

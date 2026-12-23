@@ -2,6 +2,7 @@
 
 <html lang="zh-CN">
 <head>
+<script src="scripts/theme-init.js?v=854d4b83"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Timemore Black Mirror Mini 深度体验 - 咖啡角 | 计划李</title>
@@ -17,7 +18,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
-<link href="styles/coffee.css?v=85bd3b1d" rel="stylesheet"/>
+<link href="styles/coffee.css?v=bfcfdc80" rel="stylesheet"/>
 <style>
         .hero-pattern {
             background-color: #f8f9fa;
@@ -37,7 +38,7 @@
     </style>
 <link rel="stylesheet" href="styles/motion.css?v=f50f35e8">
 </head>
-<body class="bg-paper text-gray-900 font-sans selection:bg-coffee-medium selection:text-white">
+<body class="coffee-detail bg-paper text-gray-900 font-sans selection:bg-coffee-medium selection:text-white">
 <!-- 导航栏 -->
 <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
 <div class="max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
@@ -46,6 +47,7 @@
 <span class="font-serif italic text-gray-600">返回吧台器具</span>
 </a>
 <div class="font-mono text-sm tracking-widest uppercase font-bold text-coffee-dark">Reviews</div>
+<button class="theme-toggle" type="button" aria-pressed="false" aria-label="切换到深色模式" hidden></button>
 </div>
 </nav>
 <!-- Hero Section -->
@@ -192,6 +194,7 @@
             reveals.forEach(reveal => observer.observe(reveal));
         });
     </script>
+<script src="scripts/main.js?v=58469e93" defer></script>
 <script src="scripts/motion.js?v=249f724e" defer></script>
 </body>
 </html>

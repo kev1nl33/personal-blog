@@ -1,15 +1,14 @@
-/* 家庭吧台独立使用浅色。控制面板以横向 100 格为基准，短屏以高度缩放。 */
+/* 控制面板以横向 100 格为基准，短屏以高度缩放。 */
 .coffee-page {
   --accent: #ec410d;
-  --surface: #f7f3eb;
-  --steel: #a49989;
+  --bar-paper: #f7f3eb;
   --display: "Helvetica Neue", Arial, sans-serif;
   --bar-height: clamp(54px, 4.1vw, 76px);
   --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   --lit: #ffe696;
   --glow: 0 0 0.06em 0.04em #ff4300, 0 0 .35em .12em #ff5900, 0 0 .76em .26em #ff5e0057;
   color: #100f0d;
-  background: var(--surface);
+  background: var(--bar-paper);
   line-height: 1.5;
 }
 .bar-sr {
@@ -22,7 +21,7 @@
 .bar-header {
   position: relative; z-index: 4; height: var(--bar-height);
   padding: 0 2.35vw 0 2.9vw;
-  background: var(--surface);
+  background: var(--bar-paper);
   color: #0d0d0c;
 }
 .bar-header a:hover, .text-key:hover { color: #a33008; }
@@ -63,12 +62,13 @@
 .bar-icon:hover { background: #75654514; }
 #sound[aria-pressed=true] .volume-off, #sound[aria-pressed=false] .volume-on { display: none; }
 .bar-header nav { margin-left: 4px; }
+.bar-header .theme-toggle:hover { color:var(--text-accent); }
 .bar-steps[hidden] ~ nav { margin-left: auto; }
 .bar-menu summary, .bar-notes > summary { list-style: none; }
 .bar-menu summary::-webkit-details-marker, .bar-notes > summary::-webkit-details-marker { display: none; }
 .menu-sheet {
   position: absolute; right: 2.35vw; top: calc(100% - 2px); width: 232px;
-  padding: 10px 22px; background: var(--surface); box-shadow: 0 16px 40px #311a0526;
+  padding: 10px 22px; background: var(--bar-paper); box-shadow: 0 16px 40px #311a0526;
   border: 1px solid #cec4b5; max-height: 82vh; overflow: auto;
 }
 .menu-sheet ul { padding: 6px 0; list-style: none; border-block: 1px solid #cec4b5; }
@@ -184,7 +184,7 @@
 }
 .knob::before {
   content:""; position:absolute; top:-1.1em; left:0; width:100%; aspect-ratio:1; border-radius:50%;
-  background: repeating-conic-gradient(from -110deg,#191610 0deg 1.15deg,transparent 1.15deg 7.85deg);
+  background: repeating-conic-gradient(from -110deg,var(--ticks,#191610) 0deg 1.15deg,transparent 1.15deg 7.85deg);
   mask: radial-gradient(closest-side,transparent 90%,black 91%) intersect, conic-gradient(from -110deg,black 0deg 221deg,transparent 221deg);
 }
 .knob::after {
@@ -296,8 +296,8 @@
 }
 .gauge::before {
   content:""; position:absolute; inset: 2.2em 2.8em 1.9em;
-  background: repeating-linear-gradient(90deg,#231e16 0 .25em,transparent .25em calc((100% - .25em) / 8)),
-    repeating-linear-gradient(90deg,#231e16 0 .17em,transparent .17em calc((100% - .25em) / 48)) left bottom / 100% 60% no-repeat;
+  background: repeating-linear-gradient(90deg,var(--ticks,#231e16) 0 .25em,transparent .25em calc((100% - .25em) / 8)),
+    repeating-linear-gradient(90deg,var(--ticks,#231e16) 0 .17em,transparent .17em calc((100% - .25em) / 48)) left bottom / 100% 60% no-repeat;
 }
 .gauge i {
   position:absolute; top:.42em; bottom:.4em; left:2.8em; width:.61em; border-radius:.32em;
@@ -419,16 +419,18 @@
   .bar-steps li[aria-current] span { display:block; margin-left:4px; }
   .bar-steps [aria-current] span::before { display:none; }
 }
-@media (max-width:390px) {
+@media (max-width:420px) {
   .bar-steps li:not([aria-current]), .bar-steps li + li::before { display:none; }
   .bar-steps li + li { margin:0; }
   .bar-steps li { color:inherit; }
   .bar-steps [aria-current] span::before { display:block; }
 }
-@media (max-width:348px) {
+@media (max-width:370px) {
   .bar-brand { font-size:16px; }
   .bar-header h1 { font-size:13px; margin-left:8px; padding-left:8px; }
-  .bar-steps li { font-size:12px; }
+  .bar-steps li { font-size:0; }
+  .bar-steps li[aria-current] span { font-size:12px; }
+  .bar-steps [aria-current] span::before { display:none; }
 }
 @media (orientation:landscape) and (max-height:570px) {
   .coffee-page { --bar-height:46px; }
@@ -475,7 +477,7 @@
 html:has(#tools[open]) { overflow:hidden; }
 #tools {
   width:min(1120px,94vw); max-width:none; max-height:94svh;
-  padding:0; margin:auto; border:0; color:inherit; background:var(--surface);
+  padding:0; margin:auto; border:0; color:inherit; background:var(--bar-paper);
   box-shadow:0 22px 94px #140c028c;
 }
 #tools::backdrop { background:#19140f99; backdrop-filter:blur(7px); }
@@ -650,4 +652,84 @@ html:has(#tools[open]) { overflow:hidden; }
 }
 @media (max-width:540px) and (orientation:landscape) and (max-aspect-ratio:1.35) {
   .coffee-page #bar { grid-template-columns:1fr; grid-template-rows:41fr 59fr; height:555px; }
+}
+
+/* 夜间吧台。合并调暗照片与叠加的制作画面，保留金属反光和橙色指示灯。 */
+:root[data-theme="dark"] .coffee-page {
+  --bar-paper: var(--paper);
+  --accent: #ff6b36;
+  --ticks: var(--ink-muted);
+  color: var(--ink);
+}
+:root[data-theme="dark"] :is(.bar-header,.bar-steps [aria-current],.machine-name) { color:var(--ink); }
+:root[data-theme="dark"] :is(.bar-steps li:not([aria-current]),.bar-notes summary span:last-child,.recipe) { color:var(--ink-muted); }
+:root[data-theme="dark"] :is(.bar-header a:hover,.menu-sheet [aria-current],.bar-menu .search-trigger:hover,
+    .text-key:hover,.bar-notes summary span:first-child,.bar-notes summary:hover strong,
+    .recipe li[aria-current],.recipe button:hover) { color:var(--text-accent); }
+:root[data-theme="dark"] :is(.menu-sheet,.menu-sheet ul,.bar-notes,.start-row,#pause) { border-color:var(--hairline); }
+:root[data-theme="dark"] .menu-sheet { background:var(--surface); box-shadow:0 16px 40px #0008; }
+:root[data-theme="dark"] .bar-icon:hover { background:var(--hover-wash); }
+:root[data-theme="dark"] .bar-view { background:var(--surface-muted); }
+:root[data-theme="dark"] .bar-frame:not([data-unavailable]) { filter:brightness(.76); }
+:root[data-theme="dark"] .bar-frame[data-unavailable]::after { color:var(--ink); }
+:root[data-theme="dark"] .console {
+  background:linear-gradient(125deg,#282521,var(--surface) 65%,#211f1c);
+  box-shadow:inset 0 0 0 1px #fff1;
+}
+:root[data-theme="dark"] .key-bank {
+  background:linear-gradient(#171513,#0c0b0a 72%,#514b42);
+  box-shadow:inset 0 0 0 .28em #777065, inset 0 1em 1.5em #000, 0 .22em .2em #ffffff21;
+}
+:root[data-theme="dark"] .key-bank button {
+  border-color:#292621;
+  background:linear-gradient(102deg,#5c574e 2%,#322f2a 12%,transparent 18%),
+    linear-gradient(-100deg,#777168 1%,#38342f 13%,transparent 19%),
+    linear-gradient(#605b53 66%,#403c36 82%,#24211e 98%);
+  box-shadow:0 .26em .22em .2em #080705, 0 .2em .7em .26em #000, inset 0 .5em .6em #938b7e;
+}
+:root[data-theme="dark"] .key-bank button::before {
+  background:linear-gradient(165deg,#57534d,#45413c 70%,#3d3934);
+  box-shadow:inset .24em .29em .46em #918a80, .18em .45em .67em #18141080, 0 0 .55em .38em #524d45;
+}
+:root[data-theme="dark"] .key-bank button:is([aria-pressed=true],:active) {
+  box-shadow:0 .18em .12em .18em #070605, 0 -.5em 1.15em .27em #000, inset 0 1em 1em #15131099;
+}
+:root[data-theme="dark"] :is(.knob-face,.printer-slot,.voucher) { filter:brightness(.85); }
+:root[data-theme="dark"] .power-key:not(#again) {
+  border-color:#857b6e;
+  box-shadow:0 .06em .08em .04em #080705, 0 .44em .9em -.08em #0008, inset 0 .1em .12em #aba194;
+}
+:root[data-theme="dark"] .gauge {
+  background:linear-gradient(#10100e,#21201c);
+  box-shadow:inset 0 .4em .38em #0009, 0 .2em .2em #ffffff42;
+}
+:root[data-theme="dark"] .recipe li + li::before { background:var(--hairline); }
+@media (max-width:610px) {
+  :root[data-theme="dark"] .bar-steps [aria-current] { color:var(--text-accent); }
+}
+
+/* 器具近览，三维模型的透明画布与静态后备图分别处理。 */
+:root[data-theme="dark"] #tools { background:var(--surface); box-shadow:0 22px 94px #000a; }
+:root[data-theme="dark"] #tools::backdrop { background:var(--scrim); }
+:root[data-theme="dark"] .instrument-stage { background:radial-gradient(ellipse at 22% 22%,#464139,#282622 67%,#201e1b); }
+:root[data-theme="dark"] #model-poster, :root[data-theme="dark"] #tools[data-turntable] canvas {
+  background:#e8e0d4; filter:brightness(.76);
+}
+:root[data-theme="dark"] :is(.instrument-compass,.instrument-zoom button),
+:root[data-theme="dark"] :is(#orbit-help,#model-status) {
+  background:#171612eb; color:var(--ink);
+}
+:root[data-theme="dark"] .instrument-zoom button:hover { background:var(--hover-wash); color:var(--text-accent); }
+:root[data-theme="dark"] #steam-lever { border-color:var(--hairline); }
+:root[data-theme="dark"] .tool-pair { background:var(--paper); box-shadow:inset 0 2px 5px #0009; }
+:root[data-theme="dark"] .tool-pair button[aria-pressed=false] {
+  color:var(--ink-muted); background:linear-gradient(#46423c,#302e2b); box-shadow:0 2px 3px #0009;
+}
+:root[data-theme="dark"] :is(#model-maker,#model-note) { color:var(--ink-muted); }
+:root[data-theme="dark"] .detail-views button { border-color:var(--hairline); }
+:root[data-theme="dark"] .detail-views button:is(:hover,[aria-pressed=true]) {
+  color:var(--text-accent); border-color:var(--accent); background:#39271e;
+}
+@media (max-width:700px) and (orientation:portrait) {
+  :root[data-theme="dark"] #tools-title, :root[data-theme="dark"] #tools form button { background:#171612eb; }
 }

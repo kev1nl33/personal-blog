@@ -1,4 +1,4 @@
-"""公共页与认知武器详情接入主题，其他项目、咖啡角和归档页保持独立。"""
+"""公共页、咖啡角与认知武器详情接入主题，其他项目和归档页保持独立。"""
 import unittest
 from pathlib import Path
 
@@ -12,10 +12,7 @@ def root_pages():
 
 
 def in_scope(path):
-    name = path.name
-    if name.startswith('coffee'):
-        return False
-    return 'class="site-nav"' in path.read_text(encoding='utf-8')
+    return path.name.startswith('coffee') or 'class="site-nav"' in path.read_text(encoding='utf-8')
 
 
 class ThemeWiringTests(unittest.TestCase):
@@ -25,17 +22,12 @@ class ThemeWiringTests(unittest.TestCase):
         for path in pages:
             text = path.read_text(encoding='utf-8')
             with self.subTest(page=path.name):
-                self.assertIn('theme-init.js', text)
-                self.assertIn('class="theme-toggle"', text)
+                self.assertEqual(text.count('theme-init.js'), 1)
+                self.assertEqual(text.count('class="theme-toggle"'), 1)
+                self.assertEqual(text.count('scripts/main.js'), 1)
                 self.assertLess(text.index('theme-init.js'), text.index('styles/main.css'))
 
-    def test_coffee_other_projects_and_fixtures_stay_light(self):
-        for path in root_pages():
-            if path.name.startswith('coffee'):
-                text = path.read_text(encoding='utf-8')
-                with self.subTest(page=path.name):
-                    self.assertNotIn('theme-init.js', text)
-                    self.assertNotIn('theme-toggle', text)
+    def test_other_projects_and_fixtures_stay_light(self):
         for name in sorted(LEGACY_PAGES):
             path = ARCHIVED_FIXTURES / name
             with self.subTest(page=str(path.relative_to(ROOT))):

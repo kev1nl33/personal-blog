@@ -132,7 +132,7 @@
     loading = true;
     try {
       const [{ createMap }, response] = await Promise.all([
-        import('./coffee-streets.js?v=350dce0f'), fetch('assets/coffee-bar/beijing.json?v=b778791f')
+        import('./coffee-streets.js?v=19a4c633'), fetch('assets/coffee-bar/beijing.json?v=b778791f')
       ]);
       if (!response.ok) return;
       const drawing = await response.json();
