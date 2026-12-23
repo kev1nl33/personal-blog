@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-21",
+  "updated": "2026-12-23",
   "moods": [
     {"word": "BOLD", "note": "鲜明的街头", "keywords": ["街道", "夜"]},
     {"word": "SOFT", "note": "温柔的日常", "keywords": ["合影", "山林"]},
@@ -95,8 +95,8 @@
     {
       "src": "images/travel/singapore-2025/singapore-145.jpg",
       "webp": {"800": "/media/travel/singapore-2025/singapore-145-800.webp", "1600": "/media/travel/singapore-2025/singapore-145-1600.webp"},
-      "title": "咖啡店门面",
-      "alt": "亚坤咖啡店的拱形门面",
+      "title": "喜园咖啡店",
+      "alt": "喜园咖啡店（YY Kafei Dian）的拱形门面",
       "country": "新加坡",
       "year": "2025",
       "keywords": ["新加坡", "街道"],

@@ -25,7 +25,7 @@
   white-space:nowrap;
 }
 .hero-text h1 span { position:relative }
-.hero-text h1 span::after, .hero-description a::after, .author-letter em::after {
+.hero-text h1 span::after, .hero-description a::after, .author-letter em::after, .field-photo em::after {
   content:""; position:absolute;
   left:.02em; right:-.05em; bottom:-.045em; height:.16em;
   background:var(--brand-accent);
@@ -284,12 +284,12 @@
   padding-block:18px; font:900 19px/1.45 var(--font-display);
 }
 .series-entry a span { margin-left:auto; color:var(--meta); font:13px/1.5 var(--font-sans) }
-.series-entry a::after, .life-index a::after {
+.series-entry a::after, .life-index a::after, .field-photo figcaption::after {
   content:"↗"; font:19px Arial,sans-serif; transition:translate .2s;
 }
-.life-index a::after { margin-left:auto }
-.series-entry a:hover, .life-index a:hover { color:var(--text-accent) }
-.series-entry a:hover::after, .life-index a:hover::after { translate:2px -2px }
+.series-entry a:hover, .life-grid a:is(:hover,:focus-visible) { color:var(--text-accent) }
+.series-entry a:hover::after, .life-index a:is(:hover,:focus-visible)::after,
+.field-photo:is(:hover,:focus-visible) figcaption::after { translate:2px -2px }
 
 @media (min-width:600px) {
   .lead-story time { margin:0 }
@@ -301,7 +301,7 @@
   #featured .card-tag { grid-area:1/3 }
 }
 @media (min-width:801px) {
-  .reading-spread, .home-page .life-grid {
+  .reading-spread {
     grid-template-columns:minmax(0,1.68fr) minmax(0,1fr); gap:var(--column-gap);
   }
   .issue-picks, .series-entry, .life-index {
@@ -322,7 +322,7 @@
   .series-entry a { flex:1; font-size:clamp(18px,1.6vw,21px) }
 }
 @media (min-width:801px) and (max-width:960px) {
-  .reading-spread, .home-page .life-grid { grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) }
+  .reading-spread { grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) }
   .issue-picks .blog-card-title { font-size:15px }
   .issue-picks .story-meta { font-size:11px }
   .series-entry a { gap:8px }
@@ -335,23 +335,70 @@
   #featured time, #featured .card-tag { font-size:13px }
 }
 
-/* 旅途底片和作者落款。 */
-.life-grid { display:grid; gap:24px }
-.field-photo { position:relative; display:block; overflow:hidden }
-.field-photo img { width:100%; aspect-ratio:1.7; display:block; object-fit:cover; transition:transform .4s }
-.field-photo:hover img { transform:scale(1.04) }
-.field-photo > span {
-  display:flex; align-items:center; gap:14px;
-  position:absolute; left:0; bottom:0; padding:12px 18px 0 0;
-  background:var(--paper); font-weight:600;
+/* 生活切片。图注留在照片下方，四幅版画共用一张图。 */
+.life-grid { display:grid; gap:20px }
+.field-photo figure { display:flex; flex-direction:column; height:100%; margin:0 }
+.field-photo picture {
+  display:block; position:relative; overflow:hidden; flex:1 0 auto;
+  aspect-ratio:4/3; background:var(--surface-muted);
 }
-.field-photo small { font:12px var(--font-mono); color:var(--meta) }
-.life-index { display:grid; grid-template-rows:repeat(4,1fr) }
+.field-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.field-photo figcaption {
+  display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:4px 10px;
+  padding-top:14px; font:600 clamp(16px,1.45vw,19px)/1.65 var(--font-serif);
+}
+.field-photo small { grid-column:1/-1; font:13px/1.5 var(--font-mono); color:var(--meta) }
+.field-photo em { position:relative; font-style:normal; white-space:nowrap }
+.field-photo em::after { bottom:-.16em; height:.16em }
+.life-index { display:grid }
 .life-index a {
-  display:flex; align-items:center; gap:12px;
-  padding-block:16px; font-size:14px; border-bottom:1px solid var(--hairline);
+  display:grid; grid-template-columns:clamp(68px,20vw,94px) 1fr auto; align-items:center;
+  gap:clamp(10px,2.8vw,20px); padding-block:14px; border-top:1px solid var(--hairline);
 }
-.life-index a span { font-weight:700; flex:0 0 5em }
+.life-index h3 { font:900 clamp(18px,1.55vw,21px)/1.4 var(--font-display) }
+.life-index p {
+  margin-top:4px; color:var(--ink-muted); word-break:keep-all; overflow-wrap:anywhere;
+  font:clamp(15px,1.25vw,17px)/1.75 var(--font-serif);
+}
+.life-sketch {
+  aspect-ratio:1;
+  background:url('../assets/field-notes/life-scenes.webp?v=62f0a39f') no-repeat;
+  background-size:200% 200%; mix-blend-mode:multiply; filter:contrast(1.05);
+}
+.sketch-coffee { background-position:0 0 }
+.sketch-wheel { background-position:100% 0 }
+.sketch-book { background-position:0 100% }
+.sketch-socks { background-position:100% 100% }
+[data-theme="dark"] .life-sketch {
+  background-image:url('../assets/field-notes/life-scenes-night.webp?v=2a4ec622');
+  mix-blend-mode:screen;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .field-photo img, .life-sketch { transition:transform .4s var(--ease-out) }
+  .field-photo:is(:hover,:focus-visible) img { transform:scale(1.025) }
+  .life-index a:is(:hover,:focus-visible) .life-sketch { transform:translateY(-3px) }
+}
+@media (max-width:540px) {
+  .life-index a { position:relative; grid-template-columns:clamp(62px,20vw,94px) 1fr }
+  .life-index a::after { position:absolute; top:17px; right:0 }
+}
+@media (min-width:801px) {
+  .life-grid { grid-template-columns:minmax(0,1.26fr) minmax(0,1fr); gap:var(--column-gap) }
+  .life-index a {
+    grid-template-columns:clamp(68px,7.7vw,104px) 1fr auto;
+    padding-block:10px; gap:clamp(10px,1.25vw,18px);
+  }
+  .life-index a:first-child { border-top:0 }
+}
+@media (min-width:801px) and (max-width:1023px) {
+  .life-grid { grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr) }
+}
+@media (min-width:541px) and (max-width:800px), (min-width:1024px) {
+  .field-photo figcaption { grid-template-columns:auto 1fr auto; column-gap:20px }
+  .field-photo small { grid-column:auto }
+}
+
+/* 作者落款。 */
 .about-strip { display:grid; align-items:center; gap:clamp(20px,2vw,32px) 4% }
 .about-strip .section-heading { grid-column:1/-1 }
 .author-print { display:block; width:min(100%,420px); justify-self:center }
@@ -368,12 +415,6 @@
 .author-links a:last-child { text-decoration:none }
 .author-links a:last-child:not(:hover) { color:var(--ink-muted) }
 @media (min-width:801px) {
-  .field-photo img { aspect-ratio:2; min-height:100% }
-  .life-index a {
-    padding-block:clamp(10px,1.25vw,16px);
-    font-size:clamp(13px,1.28vw,17px); gap:clamp(6px,.8vw,12px);
-  }
-  .life-index a:last-child { border-bottom:0 }
   .about-strip { grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) }
   .author-print { grid-area:2/2; width:100% }
 }
@@ -397,7 +438,8 @@
   .hero-text h1 { margin-block:14px 20px }
   .hero-description { font-size:14px }
   .book-page blockquote { font-size:14px; line-height:1.6 }
-  .life-index a { font-size:13px; gap:6px }
+  .life-index a { gap:8px }
+  .life-index p { font-size:14px }
   .footer-inner { column-gap:16px }
   .footer-inner nav { width:100%; justify-content:space-between; gap:0 4px }
 }

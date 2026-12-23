@@ -1,5 +1,6 @@
 """封面、插画、书摘及游记在源 HTML 中的约定。"""
 import hashlib
+import json
 from pathlib import Path
 import unittest
 from urllib.parse import urlsplit
@@ -90,6 +91,37 @@ class FieldNotesTest(unittest.TestCase):
         self.assertEqual(preload['href'], href)
         self.assertTrue(preload.has_attr('crossorigin'))
         self.assertTrue((font_path.parent / 'noto-serif-sc-LICENSE.txt').is_file())
+
+    def test_life_notes_link_to_the_matching_passages(self):
+        links = self.home.select('.life-index a')
+        self.assertEqual([link.h3.get_text(strip=True) for link in links],
+                         ['做咖啡', '骑车', '读书', '当爸爸'])
+        for link, expected in zip(links, ['咖啡角', '独行的自由', '在读', '她来了']):
+            with self.subTest(href=link['href']):
+                target = urlsplit(link['href'])
+                page = parse('now.html' if target.path == '/now' else target.path)
+                passage = page.find(id=target.fragment) if target.fragment else page.h1
+                self.assertIsNotNone(passage)
+                self.assertIn(expected, passage.get_text())
+                self.assertTrue(link.p.get_text(strip=True))
+
+    def test_life_photo_matches_travel_journal_and_memoir(self):
+        link = self.home.select_one('.field-photo')
+        image = link.img
+        target = urlsplit(link['href'])
+        section = parse(target.path).find(id=target.fragment)
+        original = section.find('a', href=image['src'])
+        self.assertEqual(original.img['alt'], image['alt'])
+        self.assertEqual(original.source['srcset'], link.source['srcset'])
+        self.assertIn('喜园咖啡店', image['alt'])
+        self.assertIn(image['alt'], original.find_parent('figure').figcaption.get_text())
+        static = parse('gallery.html').find('img', src=image['src'])
+        self.assertEqual(static['alt'], image['alt'])
+        memoir = json.loads((ROOT / 'data/memoir.json').read_text())
+        photo = next(p for p in memoir['photos'] if p['src'] == image['src'])
+        self.assertEqual(photo['alt'], image['alt'])
+        self.assertEqual(photo['journal'], link['href'])
+        self.assertEqual(photo['title'], '喜园咖啡店')
 
     def test_author_illustrations_have_matching_day_and_night_editions(self):
         for page, selector, target in [
