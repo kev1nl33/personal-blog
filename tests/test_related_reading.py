@@ -69,7 +69,15 @@ class RelatedReadingTests(unittest.TestCase):
         # 常规中文文章外，每一期札记也必须纳入相关阅读，无需随周数手动改数量。
         weeklies = set(ROOT.glob('weekly-*.html'))
         self.assertTrue(weeklies.issubset(updates))
-        self.assertEqual(len(updates), 40 + len(weeklies))
+        archive = BeautifulSoup((ROOT / 'blog.html').read_text(), 'html.parser')
+        chinese = set()
+        for link in archive.select('#blogGrid .blog-card h2 a'):
+            path = ROOT / link['href']
+            doc = BeautifulSoup(path.read_text(encoding='utf-8'), 'html.parser')
+            if doc.select_one('meta[property="article:lang"]')['content'] == 'zh':
+                chinese.add(path)
+        self.assertGreaterEqual(len(chinese), 41)
+        self.assertEqual(set(updates), chinese | weeklies)
         for path, source in updates.items():
             self.assertEqual(source, path.read_text(), path.name)
             soup = BeautifulSoup(source, 'html.parser')

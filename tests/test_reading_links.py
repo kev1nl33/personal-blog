@@ -52,7 +52,7 @@ class ReadingLinksTests(unittest.TestCase):
             self.assertIsNone(first_page.select_one('.series-nav a[rel="prev"]'))
             last_page = BeautifulSoup(updates[root / 'resignation-decision-process.html'], 'html.parser')
             self.assertIsNone(last_page.select_one('.series-nav a[rel="next"]'))
-            previous = BeautifulSoup(updates[root / 'borrowed-uniform.html'], 'html.parser')
+            previous = BeautifulSoup(updates[root / 'the-long-gown.html'], 'html.parser')
             self.assertIn('目录中的新标题 & 测试', previous.select_one('.series-nav a[rel="next"]').text)
             for target, source in reading_updates(root).items():
                 self.assertEqual(source, target.read_text(encoding='utf-8'))

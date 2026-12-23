@@ -11,7 +11,7 @@ SERIES = {
     'experience-tickets': ('人生体验券', sorted(p.name for p in ROOT.glob('experience-ticket-*.html'))),
     'leaving-the-system': ('离开体制', [name + '.html' for name in [
         'resignation-decision-process', 'career-transition', 'freelance-first-year',
-        '2025_Year_Report', 'borrowed-uniform']]),
+        '2025_Year_Report', 'borrowed-uniform', 'the-long-gown']]),
 }
 
 
