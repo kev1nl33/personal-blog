@@ -65,6 +65,8 @@
   font:18px/var(--reading-leading) var(--font-serif); overflow-wrap:anywhere;
 }
 .now-content strong { font:700 17px var(--font-sans); color:var(--text-accent) }
+.now-content p a { text-decoration:underline; text-underline-offset:.2em }
+.now-content p a:hover { color:var(--text-accent) }
 .now-content p:first-child { border-color:var(--ink) }
 @media (min-width:860px) {
   .now-layout { grid-template-columns:1fr 1.65fr; gap:8%; padding-block:clamp(60px,9vw,136px) }

@@ -29,7 +29,12 @@ class NowPageTests(unittest.TestCase):
                          'https://aikevin.dpdns.org/now')
         self.assertEqual([p.strong.get_text() for p in now.select('.now-content p')],
                          ['在做', '在读', '在想'])
-        self.assertEqual(now.select_one('.page-header time')['datetime'], '2026-10-29')
+        updated = now.select_one('.page-header time')
+        self.assertEqual(updated['datetime'], '2026-12-23')
+        self.assertEqual(updated.get_text(strip=True), updated['datetime'])
+        self.assertEqual(now.select_one('meta[name="description"]')['content'],
+                         now.select_one('meta[property="og:description"]')['content'])
+        self.assertIsNotNone(now.select_one('.now-content a[href="coffee.html"]'))
         home = BeautifulSoup((ROOT / 'index.html').read_text(), 'html.parser')
         self.assertIsNotNone(home.select_one('main a[href="/now"]'))
 
@@ -37,7 +42,7 @@ class NowPageTests(unittest.TestCase):
         entries = json.loads((ROOT / 'search-index.json').read_text())
         entry = next(item for item in entries if item['url'] == 'now.html')
         self.assertEqual(entry['title'], '最近在做')
-        for text in ['在做', '在读', '在想', '2026-10-29', 'Legal AI Toolkit', 'HBM/DRAM', '一人公司']:
+        for text in ['在做', '在读', '在想', '2026-12-23', '咖啡角', '《围城》', '如果没有 AI']:
             self.assertIn(text, entry['content'])
         self.assertNotIn('待补', (ROOT / 'now.html').read_text())
         self.assertNotIn('待补', entry['content'])
